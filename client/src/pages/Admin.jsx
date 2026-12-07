@@ -258,7 +258,9 @@ export default function Admin() {
                 <td>{profile.phone || '—'}</td>
                 <td>{ageFromDob(profile.dateOfBirth) || '—'}</td>
                 <td>{genderLabel(profile.gender) || '—'}</td>
-                <td>{profile.jobLocation || '—'}</td>
+                <td title={profile.jobLocation || undefined}>
+                  <span className="job-location">{profile.jobLocation || '—'}</span>
+                </td>
                 <td>
                   {profile.approvalStatus === 'approved' && (
                     <span className="status-mark approved" title="Approved"><ActionIcon name="tick" /></span>
