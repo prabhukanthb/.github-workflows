@@ -234,7 +234,7 @@ export default function Admin() {
         ))}
       </div>
       <div style={{ overflowX: 'auto' }}>
-        <table className="admin">
+        <table className="admin office-list">
           <thead>
             <tr>
               <th>Name</th>

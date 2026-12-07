@@ -1106,6 +1106,16 @@ table.admin {
   overflow: hidden;
 }
 
+table.admin.office-list {
+  width: max-content;
+  max-width: none;
+}
+
+table.admin.office-list th,
+table.admin.office-list td {
+  width: max-content;
+}
+
 table.admin th,
 table.admin td {
   text-align: left;
