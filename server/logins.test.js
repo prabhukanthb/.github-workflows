@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  applyPlaceFixes,
+  choosePlace,
   clientIp,
+  formatPlace,
   istDayKey,
   loginReport,
   placeForIp,
+  placesForLogins,
   pruneLogins,
   recordLogin
 } from './logins.js';
@@ -78,13 +82,53 @@ test('a local address is not sent for a city lookup', async () => {
   assert.equal(place, 'This network');
   assert.equal(called, false);
   assert.equal(clientIp({ ip: '::ffff:203.0.113.8' }), '203.0.113.8');
-  const city = await placeForIp('203.0.113.8', async () => ({
-    ok: true,
-    json: async () => ({ success: true, city: 'Vijayawada', region: 'Andhra Pradesh', country: 'India' })
-  }));
+  assert.equal(clientIp({
+    ip: '152.32.191.38',
+    headers: { 'x-real-ip': '49.207.180.20' }
+  }), '49.207.180.20');
+  const city = await placeForIp('203.0.113.8', async (url) => {
+    if (String(url).includes('ipwho.is')) {
+      return { ok: true, json: async () => ({ success: true, city: 'Vijayawada', region: 'Andhra Pradesh', country: 'India' }) };
+    }
+    return { ok: false, json: async () => ({}) };
+  });
   assert.equal(city, 'Vijayawada, Andhra Pradesh, India');
   const missing = await placeForIp('203.0.113.9', async () => {
     throw new Error('offline');
   });
   assert.equal(missing, 'Not available');
+});
+
+test('an India login is not left as Not available or labeled Hong Kong', async () => {
+  assert.equal(formatPlace('Hong Kong', 'Hong Kong', 'Hong Kong'), 'Hong Kong');
+  assert.equal(choosePlace([
+    'Hong Kong',
+    'Vijayawada, Andhra Pradesh, India'
+  ]), 'Vijayawada, Andhra Pradesh, India');
+  const place = await placeForIp('49.207.180.20', async (url) => {
+    const text = String(url);
+    if (text.includes('ipwho.is')) {
+      return { ok: true, json: async () => ({ success: true, city: 'Hong Kong', region: 'Hong Kong', country: 'Hong Kong' }) };
+    }
+    if (text.includes('ip-api.com')) {
+      return { ok: false, json: async () => ({}) };
+    }
+    return { ok: true, json: async () => ({ city: 'Chennai', region: 'Tamil Nadu', country: 'India' }) };
+  });
+  assert.equal(place, 'Chennai, Tamil Nadu, India');
+  const state = {
+    logins: [
+      { id: 'a', ip: '49.207.180.20', place: 'Not available' },
+      { id: 'b', ip: '152.32.191.38', place: 'Hong Kong, Hong Kong, Hong Kong' },
+      { id: 'c', ip: '103.10.10.10', place: 'Vijayawada, Andhra Pradesh, India' }
+    ]
+  };
+  const fixes = await placesForLogins(state, async (ip) => (
+    ip === '49.207.180.20' ? 'Chennai, Tamil Nadu, India' : 'Hong Kong'
+  ));
+  const next = applyPlaceFixes(state, fixes);
+  assert.equal(next.logins[0].place, 'Chennai, Tamil Nadu, India');
+  assert.equal(next.logins[1].place, 'Hong Kong');
+  assert.equal(next.logins[2].place, 'Vijayawada, Andhra Pradesh, India');
+  assert.equal(applyPlaceFixes(next, fixes), next);
 });

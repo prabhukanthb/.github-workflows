@@ -12,7 +12,8 @@ import { TELUGU_DOMAINS } from './deployGuard.js';
 import { communityName, getDb, initDb, presentProfile, publicUser, religionToStore, update } from './store.js';
 import { reactivateDeleted } from './reactivate.js';
 import { limitAuth, LOGIN_FAILURE } from './rateLimit.js';
-import { clientIp, loginReport, placeForIp, recordLogin, withPrunedLogins } from './logins.js';
+import { applyPlaceFixes, clientIp, loginReport, placeForIp, placesForLogins, recordLogin, withPrunedLogins } from './logins.js';
+import { memberSessionExpired, sessionExpiresIn } from './session.js';
 import { applySeo, robotsTxt, sitemapXml } from './seo.js';
 import { missingProfileFields } from './profileRequired.js';
 import { nameFields, properName } from './names.js';
@@ -56,7 +57,7 @@ function sign(user) {
   return jwt.sign(
     { id: user.id, role: user.role, firstName: user.firstName },
     SECRET,
-    { expiresIn: '7d' }
+    { expiresIn: sessionExpiresIn(user.role) }
   );
 }
 
@@ -66,6 +67,7 @@ function auth(req, res, next) {
   if (!token) return res.status(401).json({ message: 'Please login' });
   try {
     req.auth = jwt.verify(token, SECRET);
+    if (memberSessionExpired(req.auth)) return res.status(401).json({ message: 'Please login again' });
     const user = getDb().users.find((item) => item.id === req.auth.id && item.status === 'active');
     if (!user) return res.status(401).json({ message: 'Please login' });
     req.user = user;
@@ -635,9 +637,11 @@ app.post('/api/interests/:id/respond', auth, async (req, res) => {
 
 app.get('/api/admin/logins', auth, adminOnly, async (req, res) => {
   const now = new Date();
-  await update((state) => withPrunedLogins(state, now));
+  let state = await update((current) => withPrunedLogins(current, now));
+  const fixes = await placesForLogins(state);
+  if (fixes.size) state = await update((current) => applyPlaceFixes(current, fixes));
   const day = String(req.query.day || '');
-  res.json(loginReport(getDb(), day, getDb().users, now));
+  res.json(loginReport(state, day, state.users, now));
 });
 
 app.get('/api/admin/duplicates', auth, adminOnly, async (req, res) => {

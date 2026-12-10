@@ -100,10 +100,15 @@ export function loginReport(state, day, users = [], now = new Date()) {
   };
 }
 
+function firstAddress(value) {
+  return String(value || '').split(',')[0].trim().replace(/^::ffff:/, '');
+}
+
 export function clientIp(req) {
-  const raw = req?.ip || req?.socket?.remoteAddress || '';
-  const text = String(raw).replace(/^::ffff:/, '').trim();
-  return text || 'unknown';
+  const real = firstAddress(req?.headers?.['x-real-ip']);
+  if (real && !isLocalIp(real)) return real;
+  const raw = firstAddress(req?.ip || req?.socket?.remoteAddress || '');
+  return raw || 'unknown';
 }
 
 export function isLocalIp(ip) {
@@ -116,20 +121,90 @@ export function isLocalIp(ip) {
   return false;
 }
 
+function placeParts(...values) {
+  return values
+    .map((value) => String(value || '').trim())
+    .filter(Boolean)
+    .filter((part, index, all) => index === 0 || part.toLowerCase() !== all[index - 1].toLowerCase());
+}
+
+export function formatPlace(city, region, country) {
+  return placeParts(city, region, country).join(', ');
+}
+
+function countryOf(place) {
+  const parts = String(place || '').split(',').map((part) => part.trim()).filter(Boolean);
+  return (parts.at(-1) || '').toLowerCase();
+}
+
+export function choosePlace(candidates) {
+  const places = candidates.filter(Boolean);
+  if (!places.length) return 'Not available';
+  const india = places.find((place) => countryOf(place) === 'india' && place.includes(','));
+  if (india && places.some((place) => countryOf(place) !== 'india')) return india;
+  return places[0];
+}
+
+export function placeNeedsRefresh(place) {
+  const text = String(place || '').trim();
+  if (!text || text === 'Not available') return true;
+  const parts = text.split(',').map((part) => part.trim().toLowerCase()).filter(Boolean);
+  return parts.length > 1 && parts.every((part) => part === parts[0]);
+}
+
+async function readPlace(response, pick) {
+  if (!response?.ok) return null;
+  const data = await response.json();
+  return pick(data) || null;
+}
+
+const PLACE_LOOKUP_MS = 2500;
+
 export async function placeForIp(ip, fetchImpl = fetch) {
   if (isLocalIp(ip)) return 'This network';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1200);
+  const timer = setTimeout(() => controller.abort(), PLACE_LOOKUP_MS);
+  const encoded = encodeURIComponent(ip);
+  const signal = controller.signal;
   try {
-    const response = await fetchImpl(`https://ipwho.is/${encodeURIComponent(ip)}`, { signal: controller.signal });
-    if (!response.ok) return 'Not available';
-    const data = await response.json();
-    if (!data?.success) return 'Not available';
-    const place = [data.city, data.region, data.country].filter(Boolean).join(', ');
-    return place || 'Not available';
-  } catch {
-    return 'Not available';
+    const results = await Promise.all([
+      fetchImpl(`https://ipwho.is/${encoded}`, { signal }).then((response) => readPlace(response, (data) => (
+        data?.success ? formatPlace(data.city, data.region, data.country) : null
+      ))).catch(() => null),
+      fetchImpl(`http://ip-api.com/json/${encoded}?fields=status,country,regionName,city`, { signal }).then((response) => readPlace(response, (data) => (
+        data?.status === 'success' ? formatPlace(data.city, data.regionName, data.country) : null
+      ))).catch(() => null),
+      fetchImpl(`https://get.geojs.io/v1/ip/geo/${encoded}.json`, { signal }).then((response) => readPlace(response, (data) => (
+        data?.country || data?.city ? formatPlace(data.city, data.region, data.country) : null
+      ))).catch(() => null)
+    ]);
+    return choosePlace(results);
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function placesForLogins(state, lookup = placeForIp) {
+  const ips = [...new Set((state?.logins || [])
+    .filter((item) => placeNeedsRefresh(item.place) && !isLocalIp(item.ip))
+    .map((item) => item.ip))];
+  const found = new Map();
+  await Promise.all(ips.map(async (ip) => {
+    const place = await lookup(ip);
+    if (place && place !== 'Not available') found.set(ip, place);
+  }));
+  return found;
+}
+
+export function applyPlaceFixes(state, fixes) {
+  if (!fixes?.size) return state;
+  let changed = false;
+  const logins = (state?.logins || []).map((item) => {
+    if (!placeNeedsRefresh(item.place)) return item;
+    const place = fixes.get(item.ip);
+    if (!place || place === item.place) return item;
+    changed = true;
+    return { ...item, place };
+  });
+  return changed ? { ...state, logins } : state;
 }

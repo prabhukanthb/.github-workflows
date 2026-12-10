@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from './api';
+import { sessionEndsAt, sessionExpired } from './session';
 
 const AuthContext = createContext(null);
 
@@ -11,13 +12,21 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const syncToken = () => {
       const next = localStorage.getItem('tk_token') || '';
+      if (next && sessionExpired(next)) {
+        localStorage.removeItem('tk_token');
+        setToken('');
+        setUser(null);
+        return;
+      }
       setToken((current) => (current === next ? current : next));
     };
     window.addEventListener('storage', syncToken);
     window.addEventListener('focus', syncToken);
+    document.addEventListener('visibilitychange', syncToken);
     return () => {
       window.removeEventListener('storage', syncToken);
       window.removeEventListener('focus', syncToken);
+      document.removeEventListener('visibilitychange', syncToken);
     };
   }, []);
 
@@ -27,6 +36,19 @@ export function AuthProvider({ children }) {
       setLoading(false);
       return undefined;
     }
+    if (sessionExpired(token)) {
+      localStorage.removeItem('tk_token');
+      setToken('');
+      setUser(null);
+      setLoading(false);
+      return undefined;
+    }
+    const remaining = sessionEndsAt(token) - Date.now();
+    const timer = setTimeout(() => {
+      localStorage.removeItem('tk_token');
+      setToken('');
+      setUser(null);
+    }, remaining);
     let active = true;
     api.me(token)
       .then((data) => {
@@ -44,6 +66,7 @@ export function AuthProvider({ children }) {
       });
     return () => {
       active = false;
+      clearTimeout(timer);
     };
   }, [token]);
 
