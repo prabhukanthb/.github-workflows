@@ -5,6 +5,7 @@
   --gold: #E89EB8;
   --ink: #2C3328;
   --muted: #5C6A50;
+  --sheet-ink: #141614;
   --cream: #F7F4EC;
   --paper: #FBFBF6;
   --line: #E4E0D2;
@@ -1416,6 +1417,7 @@ table.admin th {
 .sheet-copy {
   min-width: 0;
   padding: 18px 16px 12px 22px;
+  color: var(--sheet-ink);
 }
 
 .sheet-copy h2 {
@@ -1433,8 +1435,11 @@ table.admin th {
   font-size: 15px;
 }
 
-.sheet-row span {
-  color: var(--muted);
+.sheet-row,
+.sheet-row span,
+.sheet-row div,
+.sheet-note {
+  color: var(--sheet-ink);
 }
 
 .sheet-note {

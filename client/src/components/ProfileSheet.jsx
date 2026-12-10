@@ -70,8 +70,7 @@ const SHEET = {
   deep: '#5E6B52',
   blush: '#E89EB8',
   scarlet: '#C42336',
-  ink: '#2C3328',
-  muted: '#5C6A50',
+  ink: '#141614',
   line: '#E4E0D2'
 };
 
@@ -121,12 +120,14 @@ function applyDownloadStyles(card) {
   const title = card.querySelector('.sheet-copy h2');
   if (title) title.style.cssText = `margin:0 0 8px;font-family:Georgia, Times New Roman, serif;color:${SHEET.scarlet};font-size:32px;`;
   card.querySelectorAll('.sheet-row').forEach((row) => {
-    row.style.cssText = `display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px solid ${SHEET.line};font-size:15px;font-family:Segoe UI, Arial, sans-serif;`;
+    row.style.cssText = `display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px solid ${SHEET.line};font-size:15px;font-family:Segoe UI, Arial, sans-serif;color:${SHEET.ink};`;
     const label = row.querySelector('span');
-    if (label) label.style.cssText = `color:${SHEET.muted};`;
+    if (label) label.style.cssText = `color:${SHEET.ink};`;
+    const value = row.querySelector('div');
+    if (value) value.style.color = SHEET.ink;
   });
   card.querySelectorAll('.sheet-note').forEach((note) => {
-    note.style.cssText = 'margin:12px 0 0;font-family:Segoe UI, Arial, sans-serif;font-size:15px;line-height:1.45;';
+    note.style.cssText = `margin:12px 0 0;font-family:Segoe UI, Arial, sans-serif;font-size:15px;line-height:1.45;color:${SHEET.ink};`;
   });
   const photo = card.querySelector('.sheet-photo');
   if (photo) {
