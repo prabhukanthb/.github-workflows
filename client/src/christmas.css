@@ -12,8 +12,8 @@
   --line: #E6D9C4;
   --shadow: 0 14px 32px rgba(18, 61, 40, 0.12);
   background:
-    radial-gradient(circle at 8% 0, rgba(201, 150, 46, 0.16), transparent 22%),
-    radial-gradient(circle at 96% 12%, rgba(166, 29, 50, 0.08), transparent 20%),
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.95), transparent 42%),
+    linear-gradient(180deg, #e4eef8 0%, #f3f7fb 16%, #fbf8f3 34%),
     var(--cream);
 }
 
@@ -88,19 +88,147 @@
 .site-shell.christmas .home-hero::before {
   content: '';
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.1px, transparent 1.3px),
-    radial-gradient(circle, rgba(246, 227, 164, 0.8) 1.1px, transparent 1.3px);
-  background-size: 72px 64px, 96px 80px;
-  background-position: 0 0, 30px 24px;
-  opacity: 0.35;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.88));
+}
+
+.xmas-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-star {
+  position: absolute;
+  color: #fff8d6;
+  text-shadow: 0 0 8px rgba(246, 227, 164, 0.95), 0 0 2px #fff;
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -8vh;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(40, 70, 110, 0.55), 0 1px 1px rgba(20, 40, 70, 0.35);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.santa-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 142px;
+  height: 130px;
+}
+
+.santa-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: xmas-fly 18s linear infinite, xmas-bob 1.6s ease-in-out infinite;
+  animation-delay: -7s, 0s;
+}
+
+.santa-flight.is-waving {
+  animation-duration: 9s, 0.45s;
+}
+
+.santa-art {
+  width: 220px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 8px rgba(14, 44, 30, 0.28));
+}
+
+.santa-arm {
+  transform-origin: 190px 66px;
+  animation: xmas-wave 1.4s ease-in-out infinite;
+}
+
+.santa-flight.is-waving .santa-arm {
+  animation-duration: 0.35s;
+}
+
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(300deg); }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+
+@keyframes xmas-fly {
+  from { transform: translateX(-240px); }
+  to { transform: translateX(calc(100vw + 40px)); }
+}
+
+@keyframes xmas-bob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: 10px; }
+}
+
+@keyframes xmas-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+}
+
+@media (max-width: 700px) {
+  .santa-lane {
+    top: 196px;
+  }
+
+  .site-shell.christmas .home-hero-inner {
+    padding-top: 120px;
+  }
+
+  .santa-flight,
+  .santa-art {
+    width: 160px;
+  }
+
+  .xmas-star:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake,
+  .xmas-star,
+  .santa-flight,
+  .santa-arm {
+    animation: none;
+  }
+
+  .santa-flight {
+    transform: translateX(18vw);
+  }
+
+  .xmas-flake:nth-child(odd) {
+    display: none;
+  }
 }
 
 .site-shell.christmas .home-hero-inner {
   position: relative;
   z-index: 1;
+  padding-top: 156px;
 }
 
 .site-shell.christmas .home-hero .hero-kicker,
