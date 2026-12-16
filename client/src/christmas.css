@@ -1,117 +1,37 @@
-/* Christmas preview. Wording and page flow stay the same. */
+/* Christmas sits on the live page. Layout, cards, and type stay as they are. */
 
-.site-shell.christmas {
-  --maroon: #7A1830;
-  --maroon-deep: #5C1024;
-  --maroon-mid: #A61D32;
-  --gold: #E4B04A;
-  --ink: #1C241C;
-  --muted: #3C4A3A;
-  --cream: #FBF6EE;
-  --paper: #FFFCF8;
-  --line: #E6D9C4;
-  --shadow: 0 14px 32px rgba(18, 61, 40, 0.12);
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.95), transparent 42%),
-    linear-gradient(180deg, #e4eef8 0%, #f3f7fb 16%, #fbf8f3 34%),
-    var(--cream);
-}
-
-.site-shell.christmas .site-topbar {
-  background: #F6EFE3;
-  color: #3d2914;
-}
-
-.site-shell.christmas .site-topbar a {
-  color: #8A5A10;
-}
-
-.site-shell.christmas .site-header {
-  background: #fffaf3;
-  color: #1C241C;
-  border-bottom: 0;
-  box-shadow: none;
-}
-
-.site-shell.christmas .site-header::after {
+.site-shell.christmas .site-header::after,
+.site-shell.christmas .site-footer::before {
   content: '';
   display: block;
-  height: 16px;
+  height: 14px;
+  pointer-events: none;
   background:
-    radial-gradient(circle at 12px 8px, #fff6c2 2px, #f0b429 5px, #8a5a10 6px, transparent 7px),
-    linear-gradient(#c9842a, #c9842a) 0 8px / 100% 2px no-repeat;
-  background-size: 32px 16px, 100% 2px;
+    radial-gradient(circle at 12px 7px, #fff6c2 2px, #f0b429 4.5px, #8a5a10 5.5px, transparent 6.5px),
+    linear-gradient(#c9842a, #c9842a) 0 7px / 100% 2px no-repeat;
+  background-size: 32px 14px, 100% 2px;
   background-repeat: repeat-x, no-repeat;
 }
 
-.site-shell.christmas .site-logo,
-.site-shell.christmas .site-nav a,
-.site-shell.christmas .site-nav button.linkish,
-.site-shell.christmas .menu-toggle {
-  color: #1C241C;
+.site-shell.christmas .site-footer {
+  position: relative;
 }
 
-.site-shell.christmas .site-nav a:hover,
-.site-shell.christmas .site-nav button.linkish:hover {
-  color: #8A5A10;
-}
-
-.site-shell.christmas .site-nav .btn-ghost,
-.site-shell.christmas .site-nav .btn-ghost:hover {
-  color: #1C241C;
-  border-color: #1B4D32;
-}
-
-.site-shell.christmas .menu-toggle {
-  border-color: #C6A15A;
-  color: #1C241C;
-}
-
-.site-shell.christmas .site-nav a.btn-gold,
-.site-shell.christmas .site-nav a.btn-gold:hover,
-.site-shell.christmas .header-cta .btn-gold,
-.site-shell.christmas .header-cta .btn-gold:hover {
-  background: #1B4D32;
-  color: #fff;
-}
-
-.site-shell.christmas .btn-gold {
-  background: #E4B04A;
-  color: #4A1020;
-}
-
-.site-shell.christmas .home-hero .btn-gold,
-.site-shell.christmas .xmas-search .btn-gold,
-.site-shell.christmas .xmas-banner a {
-  background: #E4B04A;
-  color: #4A1020;
-}
-
-.site-shell.christmas .btn-gold:hover,
-.site-shell.christmas .home-hero .btn-gold:hover {
-  background: #C9962E;
-  color: #4A1020;
-}
-
-.site-shell.christmas .home-hero {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.7), transparent 28%),
-    radial-gradient(circle at 88% 30%, rgba(228, 176, 74, 0.16), transparent 26%),
-    linear-gradient(180deg, #f7f3ea 0%, #fffaf3 55%, #f3efe4 100%);
-  color: #3d2914;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.site-shell.christmas .home-hero::before {
-  content: '';
+.site-shell.christmas .site-footer::before {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 72px;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.88));
+  top: 0;
+}
+
+.site-shell.christmas .home-hero {
+  overflow: hidden;
+}
+
+.site-shell.christmas .home-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 118px;
 }
 
 .xmas-sky {
@@ -124,8 +44,8 @@
 
 .xmas-star {
   position: absolute;
-  color: #E4B04A;
-  text-shadow: 0 0 6px rgba(120, 72, 12, 0.9), 0 1px 0 #6b4a12;
+  color: #fff4c8;
+  text-shadow: 0 0 6px rgba(80, 50, 10, 0.85), 0 1px 0 #6b4a12;
   animation: xmas-twinkle 2.4s ease-in-out infinite;
 }
 
@@ -172,7 +92,7 @@
   width: 220px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 8px rgba(14, 44, 30, 0.28));
+  filter: drop-shadow(0 8px 8px rgba(20, 30, 20, 0.35));
 }
 
 .santa-arm {
@@ -182,6 +102,43 @@
 
 .santa-flight.is-waving .santa-arm {
   animation-duration: 0.35s;
+}
+
+.xmas-search {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 160px)) auto;
+  gap: 8px;
+  align-items: end;
+  margin: 0 0 18px;
+  max-width: 680px;
+}
+
+.xmas-search-fields {
+  display: contents;
+}
+
+.xmas-search label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.xmas-search select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  background: #fff;
+  color: #2C3328;
+  font: inherit;
+}
+
+.xmas-search button {
+  white-space: nowrap;
 }
 
 @keyframes xmas-fall {
@@ -210,6 +167,17 @@
 }
 
 @media (max-width: 700px) {
+  .site-shell.christmas .home-hero-inner {
+    padding-top: 108px;
+  }
+
+  .xmas-search,
+  .xmas-search-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
   .santa-flight,
   .santa-art {
     width: 160px;
@@ -234,388 +202,5 @@
 
   .xmas-flake:nth-child(odd) {
     display: none;
-  }
-}
-
-.site-shell.christmas .home-hero-inner {
-  position: relative;
-  z-index: 1;
-  padding-top: 96px;
-  padding-left: 96px;
-  padding-right: 96px;
-}
-
-.xmas-search button {
-  white-space: nowrap;
-  align-self: end;
-}
-
-.site-shell.christmas .home-hero h1 {
-  color: #C4A35A;
-  font-size: 40px;
-  line-height: 1.15;
-  margin-bottom: 10px;
-}
-
-.site-shell.christmas .home-hero-inner {
-  padding-bottom: 16px;
-}
-
-.site-shell.christmas #featured .section {
-  padding-top: 16px;
-  padding-bottom: 28px;
-}
-
-.site-shell.christmas .home-hero .hero-kicker {
-  color: #1B4D32;
-}
-
-.site-shell.christmas .home-hero p.lede,
-.xmas-verses,
-.xmas-verses .lede {
-  color: #1C241C;
-}
-
-.xmas-verses {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 8px 18px 20px;
-}
-
-.xmas-verses .lede strong {
-  color: #6B1226;
-}
-
-.xmas-verses .lede em {
-  color: #8A5A10;
-}
-
-.xmas-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-  gap: 28px;
-  align-items: center;
-}
-
-.xmas-window {
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  width: 110px;
-  height: calc(100% - 16px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.xmas-window-left {
-  left: 8px;
-}
-
-.xmas-window-right {
-  right: 8px;
-  transform: scaleX(-1);
-}
-
-.xmas-rounds {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-}
-
-.xmas-round {
-  width: 168px;
-  height: 168px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 6px solid #E4B04A;
-  box-shadow: 0 12px 28px rgba(90, 60, 20, 0.16);
-  background: #fff;
-}
-
-.xmas-round img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.xmas-search {
-  display: flex;
-  align-items: end;
-  gap: 12px;
-  margin: 18px 0 8px;
-  padding: 14px;
-  border-radius: 18px;
-  background: #fff;
-  color: #1C241C;
-  border: 1px solid #E4B04A;
-  box-shadow: 0 10px 24px rgba(90, 60, 20, 0.12);
-}
-
-.xmas-search-fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  flex: 1;
-  margin-bottom: 0;
-}
-
-.xmas-search label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #3C4A3A;
-}
-
-.xmas-search select {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #E6D9C4;
-  border-radius: 8px;
-  background: #fff;
-  color: #1C241C;
-  font: inherit;
-}
-
-.xmas-banner {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin: 8px auto 0;
-  padding: 12px 18px;
-  background: #6B1226;
-  color: #FBF6EE;
-  font-weight: 700;
-  text-align: center;
-}
-
-.xmas-banner a {
-  text-decoration: none;
-  border-radius: 999px;
-  padding: 8px 14px;
-}
-
-.site-shell.christmas .home-hero h1 em {
-  color: #8A5A10;
-}
-
-.site-shell.christmas .home-motto {
-  border-left-color: #E4B04A;
-  background: rgba(255, 250, 243, 0.72);
-  color: #6B1226;
-}
-
-.site-shell.christmas .page-links a,
-.site-shell.christmas .panel,
-.site-shell.christmas .counter-card,
-.site-shell.christmas .why-card,
-.site-shell.christmas .step-card,
-.site-shell.christmas .plan-card,
-.site-shell.christmas .story-card,
-.site-shell.christmas .tag,
-.site-shell.christmas .faq-item,
-.site-shell.christmas .profile-card,
-.site-shell.christmas .search-widget {
-  background: #fff;
-  border: 1px solid #E6D9C4;
-}
-
-.site-shell.christmas .page-links a,
-.site-shell.christmas .counter-card,
-.site-shell.christmas .panel {
-  border-top: 4px solid #A61D32;
-}
-
-.site-shell.christmas .profile-card {
-  position: relative;
-  border: 3px solid #E4B04A;
-  border-radius: 18px;
-  background: #fffaf3;
-  padding: 10px 10px 0;
-}
-
-.site-shell.christmas .profile-card .card-photo {
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 3px #E4B04A;
-}
-
-.site-shell.christmas .profile-card img {
-  height: 250px;
-  object-fit: cover;
-  object-position: center 30%;
-}
-
-.site-shell.christmas .profile-card .card-photo::before {
-  content: '';
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 46px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 16px 14px, #1B6B3A 9px, transparent 10px),
-    radial-gradient(circle at 34px 18px, #A61D32 6px, #F6E3A4 8px, transparent 9px),
-    radial-gradient(circle at calc(100% - 16px) 14px, #1B6B3A 9px, transparent 10px),
-    radial-gradient(circle at calc(100% - 34px) 18px, #E4B04A 6px, #A61D32 8px, transparent 9px),
-    radial-gradient(circle at 50% 8px, #A61D32 5px, transparent 6px);
-}
-
-.site-shell.christmas .profile-card .card-photo::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  z-index: 3;
-  pointer-events: none;
-  border: 2px solid rgba(228, 176, 74, 0.95);
-  border-radius: 8px;
-}
-
-.site-shell.christmas .search-widget {
-  border-top: 4px solid #1B5C3A;
-}
-
-.site-shell.christmas .search-widget label,
-.site-shell.christmas .section .sub,
-.site-shell.christmas .faq-item .faq-body {
-  color: #3C4A3A;
-}
-
-.site-shell.christmas .band {
-  background: #fff;
-}
-
-.site-shell.christmas .band-cream {
-  background: #F6EFE3;
-}
-
-.site-shell.christmas .band-maroon {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(246, 227, 164, 0.18), transparent 24%),
-    #6B1226;
-  border-top: 4px solid #E4B04A;
-}
-
-.site-shell.christmas .story-card img {
-  width: 148px;
-  height: 148px;
-  margin: 18px auto 0;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid #E4B04A;
-}
-
-.site-shell.christmas .site-footer {
-  position: relative;
-  background: #1B3A2A;
-  color: #FBF6EE;
-}
-
-.site-shell.christmas .site-footer::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 14px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 10px 7px, #E25050 4.5px, transparent 5px),
-    radial-gradient(circle at 34px 7px, #F6E3A4 4.5px, transparent 5px),
-    radial-gradient(circle at 58px 7px, #7DCEA0 4.5px, transparent 5px),
-    linear-gradient(#E4B04A, #E4B04A) 0 7px / 100% 2px no-repeat;
-  background-size: 72px 14px, 72px 14px, 72px 14px, 100% 2px;
-  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
-}
-
-.site-shell.christmas .site-footer a {
-  color: #FBF6EE;
-}
-
-.site-shell.christmas .site-footer a:hover {
-  color: #F6E3A4;
-}
-
-.site-shell.christmas .footer-copy {
-  color: #E7DCC4;
-  border-top-color: rgba(246, 227, 164, 0.35);
-}
-
-.site-shell.christmas table.admin {
-  background: #fff;
-  color: #1C241C;
-}
-
-.site-shell.christmas table.admin th {
-  background: #6B1226;
-  color: #FBF6EE;
-}
-
-.site-shell.christmas table.admin td {
-  color: #1C241C;
-  background: #fff;
-}
-
-.site-shell.christmas .sheet-card {
-  background: #FBF6EE;
-  border-color: #A61D32;
-  color: #141614;
-}
-
-.site-shell.christmas .sheet-copy h2 {
-  color: #A61D32;
-}
-
-@media (max-width: 980px) {
-  .site-shell.christmas .site-nav {
-    background: #fffaf3;
-  }
-
-  .xmas-hero-grid,
-  .xmas-search,
-  .xmas-search-fields {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .xmas-rounds {
-    order: -1;
-  }
-
-  .xmas-round {
-    width: 120px;
-    height: 120px;
-  }
-
-  .xmas-window {
-    display: none;
-  }
-
-  .site-shell.christmas .home-hero-inner {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-}
-
-.site-shell.christmas .mobile-register {
-  background: #fffaf3;
-  border-top: 3px solid #E4B04A;
-  box-shadow: 0 -6px 16px rgba(90, 60, 20, 0.12);
-}
-
-@media (max-width: 700px) {
-  .site-shell.christmas .home-hero h1 {
-    font-size: 32px;
-  }
-
-  .site-shell.christmas .home-hero-inner {
-    padding-top: 108px;
   }
 }
