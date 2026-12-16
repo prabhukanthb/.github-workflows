@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { FAQ } from '../seoPages';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { api } from '../api';
+import { SantaFlight } from '../components/ChristmasScene';
 import Watermark from '../components/Watermark';
 import { mainPhotoUrl } from '../profileFields';
 import { fullName } from '../siteConfig';
+import { JOB_FILTERS } from '../officeStats';
 import {
   BRANCH_ADDRESS_LINES,
   BRAND,
@@ -17,6 +19,7 @@ import {
   ORG,
   REGISTER_CTA,
   REGISTRATION_FEE,
+  RELIGIONS,
   WHATSAPP_HREF,
   YEARS_OF_SERVICE
 } from '../siteConfig';
@@ -29,7 +32,7 @@ const STORY_PHOTOS = [
 ];
 const FEATURE_PHOTOS = [
   'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=600&q=60',
-  'https://images.unsplash.com/photo-1617575521317-d297bfdc5c48?auto=format&fit=crop&w=600&q=60',
+  'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=60',
   'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=60',
   'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=60'
 ];
@@ -40,6 +43,75 @@ const PAGE_LINKS = [
   { label: 'Services', hash: 'services' },
   { label: 'Contact Us', hash: 'contact' }
 ];
+
+const SEARCH_CITIES = ['Vijayawada', 'Guntur', 'Hyderabad', 'Visakhapatnam', 'Tirupati', 'Warangal'];
+
+function Garland({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 340 86" aria-hidden="true">
+      <path d="M8 24c54 36 96 4 150 22 40 14 78 2 130-16" fill="none" stroke="#0E4A28" strokeWidth="16" strokeLinecap="round" />
+      <path d="M16 30c48 28 88 0 140 18 36 12 70 2 112-12" fill="none" stroke="#1F7A42" strokeWidth="8" strokeLinecap="round" />
+      <ellipse cx="62" cy="34" rx="18" ry="7" fill="#146B38" transform="rotate(-18 62 34)" />
+      <ellipse cx="118" cy="44" rx="18" ry="7" fill="#0E4A28" transform="rotate(16 118 44)" />
+      <ellipse cx="178" cy="32" rx="18" ry="7" fill="#146B38" transform="rotate(-10 178 32)" />
+      <ellipse cx="238" cy="42" rx="18" ry="7" fill="#0E4A28" transform="rotate(14 238 42)" />
+      <ellipse cx="292" cy="28" rx="16" ry="6" fill="#146B38" transform="rotate(-8 292 28)" />
+      <circle cx="88" cy="36" r="7" fill="#A61D32" />
+      <circle cx="148" cy="28" r="6" fill="#E4B04A" />
+      <circle cx="206" cy="40" r="7" fill="#C42336" />
+      <circle cx="262" cy="30" r="6" fill="#E4B04A" />
+      <path d="M18 6c16 14 16 30 0 42 16-8 28-4 38 6C46 38 34 20 18 6z" fill="#C42336" />
+      <path d="M18 6c12 16 26 24 40 26" fill="none" stroke="#F6E3A4" strokeWidth="2" />
+      <circle cx="36" cy="26" r="5" fill="#8E1A32" />
+    </svg>
+  );
+}
+
+function HeroSearch() {
+  const navigate = useNavigate();
+  const [city, setCity] = useState('');
+  const [community, setCommunity] = useState('');
+  const [job, setJob] = useState('');
+
+  const search = (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    if (city) params.set('city', city);
+    if (community) params.set('community', community);
+    if (job) params.set('job', job);
+    navigate(`/browse?${params.toString()}`);
+  };
+
+  return (
+    <form className="xmas-search" onSubmit={search}>
+      <strong>Search Profiles</strong>
+      <div className="xmas-search-fields">
+        <label>
+          City
+          <select value={city} onChange={(event) => setCity(event.target.value)}>
+            <option value="">Any city</option>
+            {SEARCH_CITIES.map((name) => <option key={name} value={name}>{name}</option>)}
+          </select>
+        </label>
+        <label>
+          Community
+          <select value={community} onChange={(event) => setCommunity(event.target.value)}>
+            <option value="">Any community</option>
+            {RELIGIONS.map((name) => <option key={name} value={name}>{name}</option>)}
+          </select>
+        </label>
+        <label>
+          Job
+          <select value={job} onChange={(event) => setJob(event.target.value)}>
+            <option value="">Any job</option>
+            {JOB_FILTERS.map((name) => <option key={name} value={name}>{name}</option>)}
+          </select>
+        </label>
+      </div>
+      <button type="submit" className="btn-gold">Search Profiles</button>
+    </form>
+  );
+}
 
 export default function Home() {
   const location = useLocation();
@@ -88,29 +160,43 @@ export default function Home() {
   return (
     <div>
       <section className="home-hero" style={{ '--hero-image': `url(${HERO_PHOTO})` }}>
-        <div className="home-hero-inner">
-          <p className="hero-kicker">Telugu Mala matrimony for Andhra Pradesh and Telangana</p>
-          <h1>
-            Where families meet,<br />
-            hopes blossom,<br />
-            and <em>lifelong bonds</em> begin.
-          </h1>
-          <p className="home-motto">{MOTTO}</p>
-          <p className="lede verse">
-            For fifteen years from <strong>Vijayawada</strong>, <strong>{BRAND}</strong> has brought together
-            Telugu <strong>Mala</strong> families in <strong>Andhra Pradesh</strong> and <strong>Telangana</strong>.
-          </p>
-          <p className="lede verse">
-            Guided by <strong>{ORG}</strong>, we help every candidate and every caring parent discover a meaningful bond —
-            with <em>dignity</em> in every step, <em>privacy</em> in every moment, and a <em>trusted hand</em> to hold throughout the journey.
-          </p>
-          <div className="hero-actions">
-            {!isAuthenticated && <Link to="/login" className="btn-gold">Login</Link>}
-            <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-gold">{isAuthenticated ? 'View matches' : REGISTER_CTA}</Link>
-            <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
+        <Garland className="xmas-garland xmas-garland-left" />
+        <Garland className="xmas-garland xmas-garland-right" />
+        <SantaFlight />
+        <div className="home-hero-inner xmas-hero-grid">
+          <div>
+            <p className="hero-kicker">Telugu Mala matrimony for Andhra Pradesh and Telangana</p>
+            <h1>
+              Where families meet,<br />
+              hopes blossom,<br />
+              and <em>lifelong bonds</em> begin.
+            </h1>
+            <p className="home-motto">{MOTTO}</p>
+            <HeroSearch />
+            <p className="lede verse">
+              For fifteen years from <strong>Vijayawada</strong>, <strong>{BRAND}</strong> has brought together
+              Telugu <strong>Mala</strong> families in <strong>Andhra Pradesh</strong> and <strong>Telangana</strong>.
+            </p>
+            <p className="lede verse">
+              Guided by <strong>{ORG}</strong>, we help every candidate and every caring parent discover a meaningful bond —
+              with <em>dignity</em> in every step, <em>privacy</em> in every moment, and a <em>trusted hand</em> to hold throughout the journey.
+            </p>
+            <div className="hero-actions">
+              {!isAuthenticated && <Link to="/login" className="btn-gold">Login</Link>}
+              <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-gold">{isAuthenticated ? 'View matches' : REGISTER_CTA}</Link>
+              <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
+            </div>
+          </div>
+          <div className="xmas-portrait">
+            <img src={HERO_PHOTO} alt="" />
           </div>
         </div>
       </section>
+      <div className="xmas-banner">
+        <span>{MOTTO}</span>
+        <span>Registration is {REGISTRATION_FEE}</span>
+        <a href={HELPLINE_TEL}>Call {HELPLINE_DISPLAY}</a>
+      </div>
 
       <nav className="page-links" aria-label="On this page">
         {PAGE_LINKS.map((item) => (

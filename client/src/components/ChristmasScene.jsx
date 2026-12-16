@@ -59,8 +59,24 @@ function Santa() {
   );
 }
 
-export default function ChristmasScene() {
+export function SantaFlight() {
   const [waving, setWaving] = useState(false);
+  return (
+    <div className="santa-lane">
+      <button
+        type="button"
+        className={waving ? 'santa-flight is-waving' : 'santa-flight'}
+        aria-label="Santa Claus"
+        aria-pressed={waving}
+        onClick={() => setWaving((value) => !value)}
+      >
+        <Santa />
+      </button>
+    </div>
+  );
+}
+
+export default function ChristmasScene() {
   const flakes = useMemo(() => FLAKES, []);
 
   return (
@@ -95,17 +111,6 @@ export default function ChristmasScene() {
           ❄
         </span>
       ))}
-      <div className="santa-lane">
-        <button
-          type="button"
-          className={waving ? 'santa-flight is-waving' : 'santa-flight'}
-          aria-label="Santa Claus"
-          aria-pressed={waving}
-          onClick={() => setWaving((value) => !value)}
-        >
-          <Santa />
-        </button>
-      </div>
     </div>
   );
 }
