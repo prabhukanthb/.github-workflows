@@ -18,66 +18,61 @@
 }
 
 .site-shell.christmas .site-topbar {
-  background: #4A0E1C;
-  color: #FBF6EE;
+  background: #F6EFE3;
+  color: #3d2914;
 }
 
 .site-shell.christmas .site-topbar a {
-  color: #F6E3A4;
+  color: #8A5A10;
 }
 
 .site-shell.christmas .site-header {
-  background: linear-gradient(180deg, #8E1A32 0%, #6B1226 100%);
-  color: #FBF6EE;
+  background: #fffaf3;
+  color: #1C241C;
   border-bottom: 0;
-  box-shadow: 0 10px 24px rgba(74, 14, 28, 0.28);
-}
-
-.site-shell.christmas .site-mark {
-  box-shadow: 0 0 0 2px #F6E3A4;
-  border-radius: 8px;
+  box-shadow: none;
 }
 
 .site-shell.christmas .site-header::after {
   content: '';
   display: block;
-  height: 18px;
+  height: 16px;
   background:
     radial-gradient(circle at 12px 8px, #fff6c2 2px, #f0b429 5px, #8a5a10 6px, transparent 7px),
-    linear-gradient(#c9842a, #c9842a) 0 8px / 100% 2px no-repeat,
-    #5C1024;
-  background-size: 32px 18px, 100% 2px, auto;
-  background-repeat: repeat-x, no-repeat, no-repeat;
+    linear-gradient(#c9842a, #c9842a) 0 8px / 100% 2px no-repeat;
+  background-size: 32px 16px, 100% 2px;
+  background-repeat: repeat-x, no-repeat;
 }
 
 .site-shell.christmas .site-logo,
 .site-shell.christmas .site-nav a,
 .site-shell.christmas .site-nav button.linkish,
 .site-shell.christmas .menu-toggle {
-  color: #FBF6EE;
+  color: #1C241C;
 }
 
 .site-shell.christmas .site-nav a:hover,
 .site-shell.christmas .site-nav button.linkish:hover {
-  color: #F6E3A4;
+  color: #8A5A10;
 }
 
 .site-shell.christmas .site-nav .btn-ghost,
 .site-shell.christmas .site-nav .btn-ghost:hover {
-  color: #FBF6EE;
-  border-color: rgba(251, 246, 238, 0.6);
+  color: #1C241C;
+  border-color: #1B4D32;
 }
 
 .site-shell.christmas .menu-toggle {
-  border-color: rgba(251, 246, 238, 0.55);
+  border-color: #C6A15A;
+  color: #1C241C;
 }
 
 .site-shell.christmas .site-nav a.btn-gold,
 .site-shell.christmas .site-nav a.btn-gold:hover,
 .site-shell.christmas .header-cta .btn-gold,
 .site-shell.christmas .header-cta .btn-gold:hover {
-  background: #E4B04A;
-  color: #4A1020;
+  background: #1B4D32;
+  color: #fff;
 }
 
 .site-shell.christmas .btn-gold {
@@ -100,9 +95,10 @@
 
 .site-shell.christmas .home-hero {
   background:
-    radial-gradient(circle at 18% 20%, rgba(255, 214, 140, 0.16), transparent 26%),
-    radial-gradient(circle at 82% 70%, rgba(255, 255, 255, 0.08), transparent 24%),
-    linear-gradient(180deg, #8E1A32 0%, #6B1226 100%);
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.7), transparent 28%),
+    radial-gradient(circle at 88% 30%, rgba(228, 176, 74, 0.16), transparent 26%),
+    linear-gradient(180deg, #f7f3ea 0%, #fffaf3 55%, #f3efe4 100%);
+  color: #3d2914;
   min-height: 0;
   overflow: hidden;
 }
@@ -128,8 +124,8 @@
 
 .xmas-star {
   position: absolute;
-  color: #fff8d6;
-  text-shadow: 0 0 8px rgba(246, 227, 164, 0.95), 0 0 2px #fff;
+  color: #E4B04A;
+  text-shadow: 0 0 6px rgba(120, 72, 12, 0.9), 0 1px 0 #6b4a12;
   animation: xmas-twinkle 2.4s ease-in-out infinite;
 }
 
@@ -244,16 +240,54 @@
 .site-shell.christmas .home-hero-inner {
   position: relative;
   z-index: 1;
-  padding-top: 108px;
+  padding-top: 96px;
+  padding-left: 96px;
+  padding-right: 96px;
 }
 
-.site-shell.christmas .home-hero h1,
+.xmas-search button {
+  white-space: nowrap;
+  align-self: end;
+}
+
+.site-shell.christmas .home-hero h1 {
+  color: #C4A35A;
+  font-size: 40px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.site-shell.christmas .home-hero-inner {
+  padding-bottom: 16px;
+}
+
+.site-shell.christmas #featured .section {
+  padding-top: 16px;
+  padding-bottom: 28px;
+}
+
 .site-shell.christmas .home-hero .hero-kicker {
-  color: #F6E3A4;
+  color: #1B4D32;
 }
 
-.site-shell.christmas .home-hero p.lede {
-  color: #fff8ee;
+.site-shell.christmas .home-hero p.lede,
+.xmas-verses,
+.xmas-verses .lede {
+  color: #1C241C;
+}
+
+.xmas-verses {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 18px 20px;
+}
+
+.xmas-verses .lede strong {
+  color: #6B1226;
+}
+
+.xmas-verses .lede em {
+  color: #8A5A10;
 }
 
 .xmas-hero-grid {
@@ -263,62 +297,67 @@
   align-items: center;
 }
 
-.xmas-garland {
+.xmas-window {
   position: absolute;
-  top: 4px;
-  width: min(420px, 42vw);
-  height: auto;
-  z-index: 2;
+  top: 8px;
+  bottom: 8px;
+  width: 110px;
+  height: calc(100% - 16px);
+  z-index: 0;
   pointer-events: none;
 }
 
-.xmas-garland-left {
-  left: 0;
+.xmas-window-left {
+  left: 8px;
 }
 
-.xmas-garland-right {
-  right: 0;
+.xmas-window-right {
+  right: 8px;
   transform: scaleX(-1);
 }
 
-.xmas-portrait {
-  border: 6px solid #E4B04A;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px rgba(40, 8, 16, 0.35);
-  background: #4A0E1C;
+.xmas-rounds {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
 }
 
-.xmas-portrait img {
+.xmas-round {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #E4B04A;
+  box-shadow: 0 12px 28px rgba(90, 60, 20, 0.16);
+  background: #fff;
+}
+
+.xmas-round img {
   display: block;
   width: 100%;
-  height: 460px;
+  height: 100%;
   object-fit: cover;
 }
 
 .xmas-search {
-  margin: 8px 0 18px;
-  padding: 16px;
-  border-radius: 16px;
-  background: #fffaf3;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin: 18px 0 8px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
   color: #1C241C;
   border: 1px solid #E4B04A;
-  box-shadow: 0 10px 24px rgba(40, 8, 16, 0.18);
-}
-
-.xmas-search strong {
-  display: block;
-  margin-bottom: 10px;
-  color: #6B1226;
-  font-family: var(--serif);
-  font-size: 22px;
+  box-shadow: 0 10px 24px rgba(90, 60, 20, 0.12);
 }
 
 .xmas-search-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 12px;
+  flex: 1;
+  margin-bottom: 0;
 }
 
 .xmas-search label {
@@ -347,26 +386,12 @@
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  padding: 22px 18px 14px;
-  background: #fffaf3;
-  color: #6B1226;
+  margin: 8px auto 0;
+  padding: 12px 18px;
+  background: #6B1226;
+  color: #FBF6EE;
   font-weight: 700;
   text-align: center;
-}
-
-.xmas-banner::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 14px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12px 7px, #fff6c2 2px, #f0b429 4px, transparent 5px),
-    linear-gradient(#c9842a, #c9842a) 0 7px / 100% 2px no-repeat;
-  background-size: 36px 14px, 100% 2px;
-  background-repeat: repeat-x, no-repeat;
 }
 
 .xmas-banner a {
@@ -375,18 +400,14 @@
   padding: 8px 14px;
 }
 
-.site-shell.christmas .home-hero .hero-kicker,
-.site-shell.christmas .home-hero h1 em,
-.site-shell.christmas .home-hero p.lede.verse strong,
-.site-shell.christmas .home-hero p.lede.verse em,
-.site-shell.christmas .home-motto {
-  color: #F6E3A4;
+.site-shell.christmas .home-hero h1 em {
+  color: #8A5A10;
 }
 
 .site-shell.christmas .home-motto {
   border-left-color: #E4B04A;
-  background: rgba(255, 250, 243, 0.14);
-  color: #F6E3A4;
+  background: rgba(255, 250, 243, 0.72);
+  color: #6B1226;
 }
 
 .site-shell.christmas .page-links a,
@@ -429,6 +450,23 @@
   object-position: center 30%;
 }
 
+.site-shell.christmas .profile-card .card-photo::before {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16px 14px, #1B6B3A 9px, transparent 10px),
+    radial-gradient(circle at 34px 18px, #A61D32 6px, #F6E3A4 8px, transparent 9px),
+    radial-gradient(circle at calc(100% - 16px) 14px, #1B6B3A 9px, transparent 10px),
+    radial-gradient(circle at calc(100% - 34px) 18px, #E4B04A 6px, #A61D32 8px, transparent 9px),
+    radial-gradient(circle at 50% 8px, #A61D32 5px, transparent 6px);
+}
+
 .site-shell.christmas .profile-card .card-photo::after {
   content: '';
   position: absolute;
@@ -437,11 +475,6 @@
   pointer-events: none;
   border: 2px solid rgba(228, 176, 74, 0.95);
   border-radius: 8px;
-  background:
-    radial-gradient(circle at 0 0, #A61D32 7px, #F6E3A4 9px, transparent 10px),
-    radial-gradient(circle at 100% 0, #A61D32 7px, #F6E3A4 9px, transparent 10px),
-    radial-gradient(circle at 0 100%, #1B6B3A 7px, #F6E3A4 9px, transparent 10px),
-    radial-gradient(circle at 100% 100%, #1B6B3A 7px, #F6E3A4 9px, transparent 10px);
 }
 
 .site-shell.christmas .search-widget {
@@ -481,7 +514,7 @@
 
 .site-shell.christmas .site-footer {
   position: relative;
-  background: #4A0E1C;
+  background: #1B3A2A;
   color: #FBF6EE;
 }
 
@@ -542,29 +575,47 @@
 
 @media (max-width: 980px) {
   .site-shell.christmas .site-nav {
-    background: #6B1226;
+    background: #fffaf3;
   }
 
   .xmas-hero-grid,
+  .xmas-search,
   .xmas-search-fields {
+    display: grid;
     grid-template-columns: 1fr;
   }
 
-  .xmas-portrait {
+  .xmas-rounds {
     order: -1;
   }
 
-  .xmas-portrait img {
-    height: 168px;
+  .xmas-round {
+    width: 120px;
+    height: 120px;
   }
 
-  .xmas-garland {
-    width: 168px;
+  .xmas-window {
+    display: none;
+  }
+
+  .site-shell.christmas .home-hero-inner {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }
 
+.site-shell.christmas .mobile-register {
+  background: #fffaf3;
+  border-top: 3px solid #E4B04A;
+  box-shadow: 0 -6px 16px rgba(90, 60, 20, 0.12);
+}
+
 @media (max-width: 700px) {
+  .site-shell.christmas .home-hero h1 {
+    font-size: 32px;
+  }
+
   .site-shell.christmas .home-hero-inner {
-    padding-top: 120px;
+    padding-top: 108px;
   }
 }
