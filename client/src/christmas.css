@@ -1,0 +1,231 @@
+/* Christmas preview. Wording and page flow stay the same. */
+
+.site-shell.christmas {
+  --maroon: #1B5C3A;
+  --maroon-deep: #123D28;
+  --maroon-mid: #A61D32;
+  --gold: #C9962E;
+  --ink: #1C241C;
+  --muted: #3C4A3A;
+  --cream: #FBF6EE;
+  --paper: #FFFCF8;
+  --line: #E6D9C4;
+  --shadow: 0 14px 32px rgba(18, 61, 40, 0.12);
+  background:
+    radial-gradient(circle at 8% 0, rgba(201, 150, 46, 0.16), transparent 22%),
+    radial-gradient(circle at 96% 12%, rgba(166, 29, 50, 0.08), transparent 20%),
+    var(--cream);
+}
+
+.site-shell.christmas .site-topbar {
+  background: #0E2C1E;
+  color: #FBF6EE;
+}
+
+.site-shell.christmas .site-topbar a {
+  color: #F6E3A4;
+}
+
+.site-shell.christmas .site-header {
+  background: linear-gradient(180deg, #1E6842 0%, #164E32 100%);
+  color: #FBF6EE;
+  border-bottom: 0;
+  box-shadow: 0 10px 24px rgba(14, 44, 30, 0.22);
+}
+
+.site-shell.christmas .site-header::after {
+  content: '';
+  display: block;
+  height: 12px;
+  background:
+    radial-gradient(circle at 10px 6px, #E25050 4.5px, transparent 5px),
+    radial-gradient(circle at 34px 6px, #F6E3A4 4.5px, transparent 5px),
+    radial-gradient(circle at 58px 6px, #7DCEA0 4.5px, transparent 5px),
+    linear-gradient(#F6E3A4, #F6E3A4) 0 6px / 100% 2px no-repeat,
+    #123D28;
+  background-size: 72px 12px, 72px 12px, 72px 12px, 100% 2px, auto;
+}
+
+.site-shell.christmas .site-logo,
+.site-shell.christmas .site-nav a,
+.site-shell.christmas .site-nav button.linkish,
+.site-shell.christmas .menu-toggle {
+  color: #FBF6EE;
+}
+
+.site-shell.christmas .site-nav a:hover,
+.site-shell.christmas .site-nav button.linkish:hover {
+  color: #F6E3A4;
+}
+
+.site-shell.christmas .site-nav .btn-ghost,
+.site-shell.christmas .site-nav .btn-ghost:hover {
+  color: #FBF6EE;
+  border-color: rgba(251, 246, 238, 0.6);
+}
+
+.site-shell.christmas .menu-toggle {
+  border-color: rgba(251, 246, 238, 0.55);
+}
+
+.site-shell.christmas .site-nav a.btn-gold,
+.site-shell.christmas .site-nav a.btn-gold:hover,
+.site-shell.christmas .btn-gold {
+  background: #A61D32;
+  color: #fff;
+}
+
+.site-shell.christmas .btn-gold:hover {
+  background: #8C182A;
+}
+
+.site-shell.christmas .home-hero {
+  background:
+    linear-gradient(105deg, rgba(14, 44, 30, 0.9) 0%, rgba(120, 24, 40, 0.62) 55%, rgba(14, 44, 30, 0.35) 100%),
+    var(--hero-image) center/cover no-repeat;
+}
+
+.site-shell.christmas .home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.1px, transparent 1.3px),
+    radial-gradient(circle, rgba(246, 227, 164, 0.8) 1.1px, transparent 1.3px);
+  background-size: 72px 64px, 96px 80px;
+  background-position: 0 0, 30px 24px;
+  opacity: 0.35;
+}
+
+.site-shell.christmas .home-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.site-shell.christmas .home-hero .hero-kicker,
+.site-shell.christmas .home-hero h1 em,
+.site-shell.christmas .home-hero p.lede.verse strong,
+.site-shell.christmas .home-hero p.lede.verse em,
+.site-shell.christmas .home-motto {
+  color: #F6E3A4;
+}
+
+.site-shell.christmas .home-motto {
+  border-left-color: #F6E3A4;
+  background: rgba(14, 44, 30, 0.45);
+}
+
+.site-shell.christmas .page-links a,
+.site-shell.christmas .panel,
+.site-shell.christmas .counter-card,
+.site-shell.christmas .why-card,
+.site-shell.christmas .step-card,
+.site-shell.christmas .plan-card,
+.site-shell.christmas .story-card,
+.site-shell.christmas .tag,
+.site-shell.christmas .faq-item,
+.site-shell.christmas .profile-card,
+.site-shell.christmas .search-widget {
+  background: #fff;
+  border: 1px solid #E6D9C4;
+}
+
+.site-shell.christmas .page-links a,
+.site-shell.christmas .counter-card,
+.site-shell.christmas .profile-card,
+.site-shell.christmas .panel {
+  border-top: 4px solid #A61D32;
+}
+
+.site-shell.christmas .search-widget {
+  border-top: 4px solid #1B5C3A;
+}
+
+.site-shell.christmas .search-widget label,
+.site-shell.christmas .section .sub,
+.site-shell.christmas .faq-item .faq-body {
+  color: #3C4A3A;
+}
+
+.site-shell.christmas .band {
+  background: #fff;
+}
+
+.site-shell.christmas .band-cream {
+  background: #F6EFE3;
+}
+
+.site-shell.christmas .band-maroon {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(246, 227, 164, 0.18), transparent 24%),
+    #123D28;
+  border-top: 4px solid #C9962E;
+}
+
+.site-shell.christmas .site-footer {
+  position: relative;
+  background: #0E2C1E;
+  color: #FBF6EE;
+}
+
+.site-shell.christmas .site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 7px, #E25050 4.5px, transparent 5px),
+    radial-gradient(circle at 34px 7px, #F6E3A4 4.5px, transparent 5px),
+    radial-gradient(circle at 58px 7px, #7DCEA0 4.5px, transparent 5px),
+    linear-gradient(#C9962E, #C9962E) 0 7px / 100% 2px no-repeat;
+  background-size: 72px 14px, 72px 14px, 72px 14px, 100% 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+}
+
+.site-shell.christmas .site-footer a {
+  color: #FBF6EE;
+}
+
+.site-shell.christmas .site-footer a:hover {
+  color: #F6E3A4;
+}
+
+.site-shell.christmas .footer-copy {
+  color: #E7DCC4;
+  border-top-color: rgba(246, 227, 164, 0.35);
+}
+
+.site-shell.christmas table.admin {
+  background: #fff;
+  color: #1C241C;
+}
+
+.site-shell.christmas table.admin th {
+  background: #123D28;
+  color: #FBF6EE;
+}
+
+.site-shell.christmas table.admin td {
+  color: #1C241C;
+  background: #fff;
+}
+
+.site-shell.christmas .sheet-card {
+  background: #FBF6EE;
+  border-color: #A61D32;
+  color: #141614;
+}
+
+.site-shell.christmas .sheet-copy h2 {
+  color: #A61D32;
+}
+
+@media (max-width: 980px) {
+  .site-shell.christmas .site-nav {
+    background: #164E32;
+  }
+}

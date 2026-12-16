@@ -46,7 +46,7 @@ function Seo() {
 function Shell() {
   const { loading } = useAuth();
   return (
-    <div className="site-shell notranslate" translate="no">
+    <div className="site-shell christmas notranslate" translate="no">
       <Seo />
       <SiteHeader />
       <main className="site-main">
