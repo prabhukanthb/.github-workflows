@@ -46,17 +46,70 @@ const PAGE_LINKS = [
 
 const SEARCH_CITIES = ['Vijayawada', 'Guntur', 'Hyderabad', 'Visakhapatnam', 'Tirupati', 'Warangal'];
 
-function PineWindow({ className }) {
+function PineWindow({ className, id }) {
+  const frost = `${id}-frost`;
+  const glow = `${id}-glow`;
   return (
-    <svg className={className} viewBox="0 0 120 280" aria-hidden="true">
-      <rect x="6" y="6" width="108" height="268" rx="2" fill="#eef6f1" stroke="#C6A15A" strokeWidth="4" />
-      <path d="M60 6v268M6 140h108" stroke="#C6A15A" strokeWidth="3" />
-      <path d="M60 28l-18 36h10l-16 30h48l-16-30h10z" fill="#1B4D32" />
-      <rect x="56" y="94" width="8" height="12" fill="#6B4A2A" />
-      <path d="M60 158l-22 44h12l-18 36h56l-18-36h12z" fill="#1B4D32" />
-      <rect x="55" y="238" width="10" height="14" fill="#6B4A2A" />
-      <circle cx="36" cy="52" r="4" fill="#A61D32" />
-      <circle cx="84" cy="188" r="4" fill="#E4B04A" />
+    <svg className={className} viewBox="0 0 200 460" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d5e4ee" />
+          <stop offset="1" stopColor="#f3f7f8" />
+        </linearGradient>
+        <filter id={frost} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.86  0 0 0 0 0.9  0 0 0 0.72 0" />
+        </filter>
+        <filter id={`${id}-soft`}>
+          <feGaussianBlur stdDeviation="0.45" />
+        </filter>
+        <filter id={glow}>
+          <feGaussianBlur stdDeviation="1.6" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <clipPath id={`${id}-glass`}>
+          <rect x="7" y="7" width="186" height="446" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id}-glass)`}>
+        <rect x="7" y="7" width="186" height="446" fill={`url(#${id}-sky)`} />
+        <path d="M28 250l-16 70h32z" fill="#9eb4c0" opacity="0.45" />
+        <path d="M48 220l-12 48h24z" fill="#b7c8d2" opacity="0.4" />
+        <path d="M168 150l-22 90h44z" fill="#8eabb8" opacity="0.28" />
+        <path d="M7 392c28-18 52-8 78 2 24 8 40-6 58-2 20 4 36 10 57 2v62H7z" fill="#f7fbfe" />
+        <g filter={`url(#${id}-soft)`}>
+          <rect x="136" y="368" width="8" height="24" rx="1" fill="#6d4b32" />
+          <path d="M140 104 L126 142 L136 136 L114 176 L132 166 L106 214 L128 200 L98 248 L124 232 L92 292 L120 272 L100 332 L122 314 L112 364 L140 348 L168 364 L158 314 L180 332 L160 272 L188 292 L156 232 L182 248 L152 200 L174 214 L148 166 L166 176 L144 136 L154 142 Z" fill="#1a5640" />
+          <path d="M140 118 L130 150 L136 146 L122 178 L134 170 L116 206 L132 196 L112 236 L130 224" fill="#143f2e" />
+          {[[126, 140, -18], [114, 174, -16], [106, 212, -14], [98, 246, -12], [94, 290, -10], [154, 140, 18], [166, 174, 16], [174, 212, 14], [182, 246, 12], [186, 290, 10]].map(([x, y, tilt]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="16" ry="5" fill="#f7fbff" transform={`rotate(${tilt} ${x} ${y})`} />
+          ))}
+          {[[132, 160], [150, 188], [124, 230], [156, 258], [118, 300], [152, 328], [136, 210], [146, 286]].map(([x, y]) => (
+            <g key={`${x}-${y}`}>
+              <circle cx={x} cy={y} r="2.6" fill="#fff4c4" />
+              <circle cx={x} cy={y} r="1.2" fill="#fff" />
+            </g>
+          ))}
+        </g>
+        {[[24, 70], [40, 120], [18, 180], [55, 210], [30, 300], [160, 48], [182, 90], [120, 40], [90, 160], [170, 240]].map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="#fff" opacity="0.85" />
+        ))}
+        <rect x="7" y="7" width="86" height="446" filter={`url(#${frost})`} />
+        <path d="M7 154c14-8 24-4 36 0 10 4 18-2 28-1 8 1 14 6 22 2v10H7z" fill="#f7fbfe" />
+        <path d="M7 304c16-10 28-2 42 2 12 3 20-4 32-1 8 2 12 6 20 2v12H7z" fill="#f7fbfe" />
+        <path d="M14 28C40 48 62 18 92 36c22 14 40 8 62 22 18 12 28 6 40 16" fill="none" stroke="#c9962e" strokeWidth="1.4" />
+        {[[22, 40], [40, 46], [58, 28], [78, 34], [98, 46], [122, 52], [146, 48], [168, 58], [186, 50]].map(([x, y]) => (
+          <g key={`wire-${x}`} filter={`url(#${glow})`}>
+            <circle cx={x} cy={y} r="4.2" fill="#ffe7a3" />
+            <circle cx={x} cy={y} r="2" fill="#fff8dc" />
+          </g>
+        ))}
+      </g>
+      <rect x="7" y="7" width="186" height="446" fill="none" stroke="#C6A15A" strokeWidth="5" />
+      <path d="M93 7v446M7 158h86M7 308h86" fill="none" stroke="#C6A15A" strokeWidth="4" />
     </svg>
   );
 }
@@ -153,8 +206,8 @@ export default function Home() {
   return (
     <div>
       <section className="home-hero">
-        <PineWindow className="xmas-window xmas-window-left" />
-        <PineWindow className="xmas-window xmas-window-right" />
+        <PineWindow id="win-l" className="xmas-window xmas-window-left" />
+        <PineWindow id="win-r" className="xmas-window xmas-window-right" />
         <SantaFlight />
         <div className="home-hero-inner">
           <div className="xmas-hero-grid">
