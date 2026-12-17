@@ -70,7 +70,7 @@
 .site-shell.christmas .home-hero-inner {
   position: relative;
   z-index: 1;
-  padding: 96px 118px 20px;
+  padding: 96px 188px 20px;
 }
 
 .site-shell.christmas .home-hero h1 {
@@ -166,18 +166,24 @@
 
 .xmas-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.75fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 18px 24px;
   align-items: center;
+}
+
+.site-shell.christmas .xmas-hero-grid .home-motto,
+.xmas-hero-grid .xmas-search {
+  grid-column: 1 / -1;
 }
 
 .xmas-window {
   position: absolute;
   top: 8px;
-  width: 118px;
+  width: 196px;
   height: auto;
   z-index: 0;
   pointer-events: none;
+  border-radius: 2px;
 }
 
 .xmas-window-left { left: 10px; }
@@ -190,8 +196,8 @@
 }
 
 .xmas-round {
-  width: 156px;
-  height: 156px;
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   overflow: hidden;
   border: 6px solid #E4B04A;
@@ -212,6 +218,7 @@
   gap: 8px;
   margin: 14px 0 0;
   padding: 10px 12px;
+  width: min(640px, 100%);
   max-width: 640px;
   background: #fff;
   border: 1px solid #E4B04A;
