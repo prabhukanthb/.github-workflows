@@ -46,6 +46,21 @@ const PAGE_LINKS = [
 
 const SEARCH_CITIES = ['Vijayawada', 'Guntur', 'Hyderabad', 'Visakhapatnam', 'Tirupati', 'Warangal'];
 
+function PineWindow({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 280" aria-hidden="true">
+      <rect x="6" y="6" width="108" height="268" rx="2" fill="#eef6f1" stroke="#C6A15A" strokeWidth="4" />
+      <path d="M60 6v268M6 140h108" stroke="#C6A15A" strokeWidth="3" />
+      <path d="M60 28l-18 36h10l-16 30h48l-16-30h10z" fill="#1B4D32" />
+      <rect x="56" y="94" width="8" height="12" fill="#6B4A2A" />
+      <path d="M60 158l-22 44h12l-18 36h56l-18-36h12z" fill="#1B4D32" />
+      <rect x="55" y="238" width="10" height="14" fill="#6B4A2A" />
+      <circle cx="36" cy="52" r="4" fill="#A61D32" />
+      <circle cx="84" cy="188" r="4" fill="#E4B04A" />
+    </svg>
+  );
+}
+
 function HeroSearch() {
   const navigate = useNavigate();
   const [city, setCity] = useState('');
@@ -137,30 +152,76 @@ export default function Home() {
 
   return (
     <div>
-      <section className="home-hero" style={{ '--hero-image': `url(${HERO_PHOTO})` }}>
+      <section className="home-hero">
+        <PineWindow className="xmas-window xmas-window-left" />
+        <PineWindow className="xmas-window xmas-window-right" />
         <SantaFlight />
         <div className="home-hero-inner">
-          <p className="hero-kicker">Telugu Mala matrimony for Andhra Pradesh and Telangana</p>
-          <h1>
-            Where families meet,<br />
-            hopes blossom,<br />
-            and <em>lifelong bonds</em> begin.
-          </h1>
-          <p className="home-motto">{MOTTO}</p>
-          <HeroSearch />
-          <p className="lede verse">
-            For fifteen years from <strong>Vijayawada</strong>, <strong>{BRAND}</strong> has brought together
-            Telugu <strong>Mala</strong> families in <strong>Andhra Pradesh</strong> and <strong>Telangana</strong>.
-          </p>
-          <p className="lede verse">
-            Guided by <strong>{ORG}</strong>, we help every candidate and every caring parent discover a meaningful bond —
-            with <em>dignity</em> in every step, <em>privacy</em> in every moment, and a <em>trusted hand</em> to hold throughout the journey.
-          </p>
-          <div className="hero-actions">
-            {!isAuthenticated && <Link to="/login" className="btn-gold">Login</Link>}
-            <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-gold">{isAuthenticated ? 'View matches' : REGISTER_CTA}</Link>
-            <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
+          <div className="xmas-hero-grid">
+            <div>
+              <p className="hero-kicker">Telugu Mala matrimony for Andhra Pradesh and Telangana</p>
+              <h1>
+                Where families meet,<br />
+                hopes blossom,<br />
+                and <em>lifelong bonds</em> begin.
+              </h1>
+              <p className="home-motto">{MOTTO}</p>
+              <HeroSearch />
+            </div>
+            <div className="xmas-rounds">
+              <div className="xmas-round"><img src={HERO_PHOTO} alt="" /></div>
+              <div className="xmas-round"><img src={FEATURE_PHOTOS[2]} alt="" /></div>
+            </div>
           </div>
+        </div>
+      </section>
+      <div className="xmas-banner">
+        <span>{MOTTO}</span>
+        <span>Registration is {REGISTRATION_FEE}</span>
+        <a href={HELPLINE_TEL}>Call {HELPLINE_DISPLAY}</a>
+      </div>
+
+      <section className="band" id="featured">
+        <div className="section">
+          <h2>Brides and grooms we introduce</h2>
+          <p className="sub">
+            {isAuthenticated
+              ? `A sample of members currently on ${BRAND}.`
+              : `Register to see biodata. Registration is ${REGISTRATION_FEE}. Phone numbers stay private.`}
+          </p>
+          <div className="carousel">
+            {featured.map((profile) => (
+              <article key={profile.id} className="profile-card">
+                <div className="card-photo">
+                  <img src={profile.photo || FEATURE_PHOTOS[0]} alt="" />
+                  {isAuthenticated && profiles.length > 0 && <Watermark variant="photo" />}
+                </div>
+                <div className="meta">
+                  <strong>{profile.name}</strong>
+                  <div>{[profile.work, profile.city].filter(Boolean).join(' · ')}</div>
+                  <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-maroon" style={{ marginTop: 10 }}>
+                    {isAuthenticated ? 'View matches' : 'Register to view'}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="xmas-verses">
+        <p className="lede verse">
+          For fifteen years from <strong>Vijayawada</strong>, <strong>{BRAND}</strong> has brought together
+          Telugu <strong>Mala</strong> families in <strong>Andhra Pradesh</strong> and <strong>Telangana</strong>.
+        </p>
+        <p className="lede verse">
+          Guided by <strong>{ORG}</strong>, we help every candidate and every caring parent discover a meaningful bond —
+          with <em>dignity</em> in every step, <em>privacy</em> in every moment, and a <em>trusted hand</em> to hold throughout the journey.
+        </p>
+        <div className="hero-actions">
+          {!isAuthenticated && <Link to="/login" className="btn-gold">Login</Link>}
+          <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-gold">{isAuthenticated ? 'View matches' : REGISTER_CTA}</Link>
+          <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
         </div>
       </section>
 
@@ -247,34 +308,6 @@ export default function Home() {
                 <div className="step-num">{item.n}</div>
                 <h3>{item.t}</h3>
                 <p>{item.d}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band" id="featured">
-        <div className="section">
-          <h2>Brides and grooms we introduce</h2>
-          <p className="sub">
-            {isAuthenticated
-              ? `A sample of members currently on ${BRAND}.`
-              : `Register to see biodata. Registration is ${REGISTRATION_FEE}. Phone numbers stay private.`}
-          </p>
-          <div className="carousel">
-            {featured.map((profile) => (
-              <article key={profile.id} className="profile-card">
-                <div className="card-photo">
-                  <img src={profile.photo || FEATURE_PHOTOS[0]} alt="" />
-                  {isAuthenticated && profiles.length > 0 && <Watermark variant="photo" />}
-                </div>
-                <div className="meta">
-                  <strong>{profile.name}</strong>
-                  <div>{[profile.work, profile.city].filter(Boolean).join(' · ')}</div>
-                  <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-maroon" style={{ marginTop: 10 }}>
-                    {isAuthenticated ? 'View matches' : 'Register to view'}
-                  </Link>
-                </div>
               </article>
             ))}
           </div>
