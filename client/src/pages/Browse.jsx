@@ -3,10 +3,20 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import ProfileModal from '../components/ProfileModal';
+import ChristmasScene from '../components/ChristmasScene';
 import Watermark from '../components/Watermark';
 import { mainPhotoUrl } from '../profileFields';
 import { ageFromDob, communityLabel, fullName, REGISTER_CTA, REGISTRATION_FEE } from '../siteConfig';
 import { JOB_FILTERS } from '../officeStats';
+
+function BrowseScene({ children }) {
+  return (
+    <div className="winter-browse">
+      <ChristmasScene />
+      <div className="page">{children}</div>
+    </div>
+  );
+}
 
 export default function Browse() {
   const { token, user, isAuthenticated, loading } = useAuth();
@@ -60,15 +70,17 @@ export default function Browse() {
 
   if (!isAuthenticated) {
     return (
-      <div className="page" style={{ maxWidth: 680 }}>
-        <div className="kicker">Telugu Kalyanamala</div>
-        <h2>Please register to view the profile</h2>
-        <p>Registration is {REGISTRATION_FEE}. Parents may create the login. Phone numbers stay private until the office approves the biodata.</p>
-        <div className="actions">
-          <Link to="/register" className="btn-maroon">{REGISTER_CTA}</Link>
-          <Link to="/login" className="btn-gold">Login</Link>
+      <BrowseScene>
+        <div className="winter-gate">
+          <div className="hero-kicker">Telugu Kalyanamala</div>
+          <h2>Please register to view the profile</h2>
+          <p>Registration is {REGISTRATION_FEE}. Parents may create the login. Phone numbers stay private until the office approves the biodata.</p>
+          <div className="actions">
+            <Link to="/register" className="btn-maroon">{REGISTER_CTA}</Link>
+            <Link to="/login" className="btn-gold">Login</Link>
+          </div>
         </div>
-      </div>
+      </BrowseScene>
     );
   }
 
@@ -79,9 +91,9 @@ export default function Browse() {
   const community = faith === 'Christian' || faith === 'Hindu' ? faith : '';
 
   return (
-    <div className="page">
-      <div className="kicker">Telugu Kalyanamala</div>
-      <h2>Browse profiles</h2>
+    <BrowseScene>
+      <div className="hero-kicker">Telugu Kalyanamala</div>
+      <h2 className="winter-title">Browse profiles</h2>
       {error && <div className="error">{error}</div>}
       {!isAdmin && viewer?.gender && viewerAge && (
         <p>
@@ -99,7 +111,7 @@ export default function Browse() {
       <div className="panel filters">
         <div>
           <label htmlFor="browse-q">Name, work or profile ID</label>
-          <input id="browse-q" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input id="browse-q" type="search" placeholder="Search profiles" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <div>
           <label htmlFor="browse-job">Job</label>
@@ -109,7 +121,10 @@ export default function Browse() {
           </select>
         </div>
       </div>
-      <p>{profiles.length} profile(s) found</p>
+      <p className="winter-count" aria-live="polite">
+        {profiles.length} {profiles.length === 1 ? 'profile' : 'profiles'} found
+        {['city', 'community'].map((key) => params.get(key) && ` · ${params.get(key)}`)}
+      </p>
       <div className="profile-grid">
         {profiles.map((profile) => {
           const name = fullName(profile);
@@ -127,7 +142,6 @@ export default function Browse() {
                 <button
                   type="button"
                   className="btn-maroon"
-                  style={{ marginTop: 10 }}
                   onClick={() => (approved ? setSelected(profile) : setNotice(true))}
                 >
                   View biodata
@@ -161,6 +175,6 @@ export default function Browse() {
           }}
         />
       )}
-    </div>
+    </BrowseScene>
   );
 }

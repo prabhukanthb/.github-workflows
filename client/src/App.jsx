@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { pageFor } from './seoPages';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import ChristmasScene from './components/ChristmasScene';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -49,7 +48,6 @@ function Shell() {
   return (
     <div className="site-shell christmas notranslate" translate="no">
       <Seo />
-      <ChristmasScene />
       <SiteHeader />
       <main className="site-main">
         {loading ? <div className="page">Loading…</div> : (

@@ -3,8 +3,13 @@ import { FAQ } from '../seoPages';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { api } from '../api';
-import { SantaFlight } from '../components/ChristmasScene';
-import frostedWindow from '../assets/frosted-window.png';
+import ChristmasScene, { SantaFlight } from '../components/ChristmasScene';
+import winterWalk from '../assets/winter-walk.webp';
+import winterCouple from '../assets/winter-couple.webp';
+import sampleTeacher from '../assets/sample-1.webp';
+import sampleEngineer from '../assets/sample-2.webp';
+import sampleNurse from '../assets/sample-3.webp';
+import sampleProfessional from '../assets/sample-4.webp';
 import Watermark from '../components/Watermark';
 import { mainPhotoUrl } from '../profileFields';
 import { fullName } from '../siteConfig';
@@ -25,17 +30,10 @@ import {
   YEARS_OF_SERVICE
 } from '../siteConfig';
 
-const HERO_PHOTO = 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=65';
 const STORY_PHOTOS = [
   'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=65',
   'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=65',
   'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=65'
-];
-const FEATURE_PHOTOS = [
-  'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=600&q=60',
-  'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=60',
-  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=60',
-  'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=60'
 ];
 
 const PAGE_LINKS = [
@@ -46,10 +44,6 @@ const PAGE_LINKS = [
 ];
 
 const SEARCH_CITIES = ['Vijayawada', 'Guntur', 'Hyderabad', 'Visakhapatnam', 'Tirupati', 'Warangal'];
-
-function PineWindow({ className }) {
-  return <img className={className} src={frostedWindow} alt="" />;
-}
 
 function HeroSearch() {
   const navigate = useNavigate();
@@ -91,7 +85,12 @@ function HeroSearch() {
           </select>
         </label>
       </div>
-      <button type="submit" className="btn-gold">Search Profiles</button>
+      <button type="submit" className="btn-gold">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+        </svg>
+        Search Profiles
+      </button>
     </form>
   );
 }
@@ -134,62 +133,64 @@ export default function Home() {
       photo: mainPhotoUrl(profile.photos)
     }))
     : [
-      { id: 'vja', name: 'Female', city: 'Vijayawada', work: 'Teacher', photo: FEATURE_PHOTOS[0] },
-      { id: 'gnt', name: 'Male', city: 'Vijayawada', work: 'Engineer', photo: FEATURE_PHOTOS[1] },
-      { id: 'hyd', name: 'Female', city: 'Hyderabad', work: 'Nurse', photo: FEATURE_PHOTOS[2] },
-      { id: 'nri', name: 'Male', city: 'Guntur', work: 'IT professional', photo: FEATURE_PHOTOS[3] }
+      { id: 'vja', name: 'Female', city: 'Vijayawada', work: 'Teacher', photo: sampleTeacher },
+      { id: 'gnt', name: 'Male', city: 'Vijayawada', work: 'Engineer', photo: sampleEngineer },
+      { id: 'hyd', name: 'Female', city: 'Hyderabad', work: 'Nurse', photo: sampleNurse },
+      { id: 'nri', name: 'Male', city: 'Guntur', work: 'IT professional', photo: sampleProfessional }
     ];
 
   return (
-    <div>
+    <div className="winter-home">
       <section className="home-hero">
-        <PineWindow className="xmas-window xmas-window-left" />
-        <PineWindow className="xmas-window xmas-window-right" />
+        <ChristmasScene />
         <SantaFlight />
         <div className="home-hero-inner">
-          <div className="xmas-hero-grid">
-            <div>
-              <p className="hero-kicker">Telugu Mala matrimony for Andhra Pradesh and Telangana</p>
-              <h1>
-                Where families meet,<br />
-                hopes blossom,<br />
-                and <em>lifelong bonds</em> begin.
-              </h1>
-            </div>
-            <div className="xmas-rounds">
-              <div className="xmas-round"><img src={HERO_PHOTO} alt="" /></div>
-              <div className="xmas-round"><img src={FEATURE_PHOTOS[2]} alt="" /></div>
-            </div>
+          <div className="winter-copy">
+            <p className="hero-kicker">Telugu Mala Matrimony</p>
+            <h1>Find your forever<br /><em>this Christmas</em></h1>
+            <p className="winter-intro">Bringing Telugu Mala families together across Andhra Pradesh and Telangana.</p>
             <p className="home-motto">{MOTTO}</p>
-            <HeroSearch />
           </div>
+          <div className="winter-portraits" aria-hidden="true">
+            <div className="winter-arch"><img src={winterWalk} alt="" /></div>
+            <div className="winter-round"><img src={winterCouple} alt="" /></div>
+          </div>
+          <HeroSearch />
         </div>
       </section>
       <div className="xmas-banner">
-        <span>{MOTTO}</span>
-        <span>Registration is {REGISTRATION_FEE}</span>
-        <a href={HELPLINE_TEL}>Call {HELPLINE_DISPLAY}</a>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6" /><path d="m8 13-2 9 6-3 6 3-2-9M9 8l2 2 4-4" /></svg>
+          {YEARS_OF_SERVICE}+ years of service
+        </span>
+        <Link to="/register">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3zM5 11v10h14V11M12 7v14M12 7c0-7-9-6-5 0m5 0c0-7 9-6 5 0" /></svg>
+          Registration {REGISTRATION_FEE}
+        </Link>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-6" /></svg>
+          Phone numbers stay private
+        </span>
       </div>
 
       <section className="band" id="featured">
         <div className="section">
-          <h2>Brides and grooms we introduce</h2>
+          <h2 className="winter-title">Featured winter matches</h2>
           <p className="sub">
-            {isAuthenticated
-              ? `A sample of members currently on ${BRAND}.`
-              : `Register to see biodata. Registration is ${REGISTRATION_FEE}. Phone numbers stay private.`}
+            {profiles.length ? `A selection of members on ${BRAND}.` : 'Illustrative profiles and photos. '}
+            {!isAuthenticated && 'Register to view member biodata.'}
           </p>
           <div className="carousel">
             {featured.map((profile) => (
               <article key={profile.id} className="profile-card">
                 <div className="card-photo">
-                  <img src={profile.photo || FEATURE_PHOTOS[0]} alt="" />
+                  {profile.photo ? <img src={profile.photo} alt="" /> : <div className="avatar">{profile.name.slice(0, 1)}</div>}
                   {isAuthenticated && profiles.length > 0 && <Watermark variant="photo" />}
                 </div>
                 <div className="meta">
                   <strong>{profile.name}</strong>
                   <div>{[profile.work, profile.city].filter(Boolean).join(' · ')}</div>
-                  <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-maroon" style={{ marginTop: 10 }}>
+                  <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-maroon">
                     {isAuthenticated ? 'View matches' : 'Register to view'}
                   </Link>
                 </div>
@@ -358,7 +359,7 @@ export default function Home() {
               { names: 'Praveen & Mary', place: 'Christian Mala families', quote: 'We needed a community match with shared faith. The office understood that from the first call.' }
             ].map((story, index) => (
               <article key={story.names} className="story-card">
-                <img src={STORY_PHOTOS[index]} alt="" />
+                <img src={STORY_PHOTOS[index]} alt="" loading="lazy" />
                 <div className="meta">
                   <strong>{story.names}</strong>
                   <div>{story.place}</div>
@@ -461,12 +462,6 @@ export default function Home() {
         </div>
       </section>
 
-      {!isAuthenticated && (
-        <div className="mobile-register">
-          <Link className="btn-gold" to="/login">Login</Link>
-          <Link className="btn-gold" to="/register">{REGISTER_CTA}</Link>
-        </div>
-      )}
     </div>
   );
 }

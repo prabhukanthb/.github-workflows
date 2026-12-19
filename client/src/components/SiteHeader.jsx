@@ -54,12 +54,6 @@ export default function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="site-topbar">
-        <div>
-          Helpline:{' '}
-          <a href={HELPLINE_TEL}>{HELPLINE_DISPLAY}</a>
-        </div>
-      </div>
       <div className="site-header-inner">
         <Link to="/" className="site-logo" onClick={() => setOpen(false)}>
           <img className="site-mark" src="/logo.svg" alt="" width="32" height="32" />
@@ -72,9 +66,15 @@ export default function SiteHeader() {
                 {item.label}
               </button>
             ) : (
-              <Link key={item.label} to={item.to} onClick={() => setOpen(false)}>{item.label}</Link>
+              <Link key={item.label} to={item.to} aria-current={location.pathname === item.to ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</Link>
             )
           ))}
+          <a className="header-phone" href={HELPLINE_TEL} aria-label={`Helpline: ${HELPLINE_DISPLAY}`}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M5 3h3l2 5-2.5 2.5a14 14 0 0 0 6 6L16 14l5 2v3c0 1.2-.9 2-2 2C10 21 3 14 3 5c0-1.1.8-2 2-2Z" />
+            </svg>
+            {HELPLINE_DISPLAY}
+          </a>
           {isAuthenticated && !isAdmin && (
             <>
               <Link to="/profile" onClick={() => setOpen(false)}>My Profile</Link>
@@ -111,8 +111,10 @@ export default function SiteHeader() {
               <Link to="/register" className="btn-gold" onClick={() => setOpen(false)}>{REGISTER_CTA}</Link>
             </>
           )}
-          <button type="button" className="menu-toggle" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-            {open ? 'Close' : 'Menu'}
+          <button type="button" className="menu-toggle" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Menu'}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d={open ? 'M5 5l14 14M19 5 5 19' : 'M2 5h20M2 12h20M2 19h20'} />
+            </svg>
           </button>
         </div>
       </div>
