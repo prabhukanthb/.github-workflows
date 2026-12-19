@@ -1,6 +1,13 @@
-@import '@fontsource-variable/dm-sans/wght.css';
-@import '@fontsource-variable/playfair-display/wght.css';
-@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource/noto-sans-telugu/400.css';
+@import '@fontsource/noto-sans-telugu/600.css';
+@import '@fontsource/noto-sans-telugu/700.css';
+@import '@fontsource/noto-serif-telugu/400.css';
+@import '@fontsource/noto-serif-telugu/600.css';
+@import '@fontsource/noto-serif-telugu/700.css';
 
 /* Keep the seasonal typography and colours out of profiles and their exports. */
 body { margin: 0; }
@@ -9,8 +16,8 @@ body { margin: 0; }
   --evergreen: #103f35;
   --berry: #861e35;
   --brass: #b48334;
-  --winter-display: 'Playfair Display Variable', var(--serif);
-  --winter-sans: 'DM Sans Variable', var(--sans);
+  --winter-display: 'Cormorant Garamond Variable', 'Noto Serif Telugu', var(--serif);
+  --winter-sans: 'Source Sans 3 Variable', 'Noto Sans Telugu', var(--sans);
 }
 
 .christmas :is(.site-header, .winter-home, .winter-browse, .site-footer, .auth-wrap) {
@@ -19,7 +26,8 @@ body { margin: 0; }
   --gold: #d3ac64;
   --cream: #f6f9fa;
   --muted: #48615c;
-  --serif: 'Playfair Display Variable', Georgia, serif;
+  --serif: 'Cormorant Garamond Variable', 'Noto Serif Telugu', Georgia, serif;
+  --sans: 'Source Sans 3 Variable', 'Noto Sans Telugu', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-family: var(--winter-sans);
 }
 
@@ -40,6 +48,7 @@ body { margin: 0; }
   display: flex;
   align-items: center;
   color: var(--evergreen);
+  font-family: var(--winter-display);
   font-size: 24px;
   letter-spacing: -.6px;
 }
@@ -170,6 +179,7 @@ body { margin: 0; }
   background: #bd913f;
 }
 .winter-home .home-hero h1 {
+  font-family: var(--winter-display);
   color: #99651c;
   font-size: clamp(42px, 4.5vw, 70px);
   letter-spacing: -.035em;
@@ -199,6 +209,7 @@ body { margin: 0; }
   padding: 0;
   background: none;
   margin: 0;
+  font-family: var(--winter-display);
   font-size: clamp(16px, 1.3vw, 20px);
   font-style: italic;
   font-weight: 550;
