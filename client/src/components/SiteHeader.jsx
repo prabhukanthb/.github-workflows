@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
-import { BRAND, HELPLINE_DISPLAY, HELPLINE_TEL, REGISTER_CTA } from '../siteConfig';
+import { BRAND, HELPLINES, HELPLINES_SPOKEN, REGISTER_CTA } from '../siteConfig';
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -69,12 +69,18 @@ export default function SiteHeader() {
               <Link key={item.label} to={item.to} aria-current={location.pathname === item.to ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</Link>
             )
           ))}
-          <a className="header-phone" href={HELPLINE_TEL} aria-label={`Helpline: ${HELPLINE_DISPLAY}`}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M5 3h3l2 5-2.5 2.5a14 14 0 0 0 6 6L16 14l5 2v3c0 1.2-.9 2-2 2C10 21 3 14 3 5c0-1.1.8-2 2-2Z" />
-            </svg>
-            {HELPLINE_DISPLAY}
-          </a>
+          <span className="header-phones" aria-label={`Helpline: ${HELPLINES_SPOKEN}`}>
+            {HELPLINES.map((line, index) => (
+              <a key={line.tel} className="header-phone" href={line.tel} aria-label={`Helpline: ${line.display}`}>
+                {index === 0 && (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M5 3h3l2 5-2.5 2.5a14 14 0 0 0 6 6L16 14l5 2v3c0 1.2-.9 2-2 2C10 21 3 14 3 5c0-1.1.8-2 2-2Z" />
+                  </svg>
+                )}
+                {line.display}
+              </a>
+            ))}
+          </span>
           {isAuthenticated && !isAdmin && (
             <>
               <Link to="/profile" onClick={() => setOpen(false)}>My Profile</Link>

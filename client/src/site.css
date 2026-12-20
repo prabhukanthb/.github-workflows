@@ -120,6 +120,13 @@
   font-size: 15px;
 }
 
+.header-phones {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .site-nav a,
 .site-nav button.linkish {
   color: var(--ink);

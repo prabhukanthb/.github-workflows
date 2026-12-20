@@ -31,7 +31,7 @@ export const LANDINGS = [
   {
     path: '/andhra-pradesh',
     title: 'Mala Matrimony in Andhra Pradesh | Telugu Kalyanamala',
-    description: 'Mala matrimony for Telugu families in Andhra Pradesh. Vijayawada, Guntur, Visakhapatnam, Tirupati and Rajahmundry. Register with the Vijayawada office. Call 94405 45049.',
+    description: 'Mala matrimony for Telugu families in Andhra Pradesh. Vijayawada, Guntur, Visakhapatnam, Tirupati and Rajahmundry. Register with the Vijayawada office. Call 94405 45049 or 96060 90607.',
     h1: 'Mala matrimony in Andhra Pradesh',
     priority: '0.9',
     lastmod: '2026-11-18',
@@ -44,7 +44,7 @@ export const LANDINGS = [
   {
     path: '/telangana',
     title: 'Mala Matrimony in Telangana | Telugu Kalyanamala',
-    description: 'Mala matrimony for Telugu families in Telangana. Hyderabad, Warangal, Karimnagar, Khammam and Nizamabad. The Vijayawada office helps both states. Call 94405 45049.',
+    description: 'Mala matrimony for Telugu families in Telangana. Hyderabad, Warangal, Karimnagar, Khammam and Nizamabad. The Vijayawada office helps both states. Call 94405 45049 or 96060 90607.',
     h1: 'Mala matrimony in Telangana',
     priority: '0.9',
     lastmod: '2026-11-18',
@@ -57,7 +57,7 @@ export const LANDINGS = [
   {
     path: '/hindu-mala-matrimony',
     title: 'Hindu Mala Matrimony | Telugu Kalyanamala',
-    description: 'Hindu Mala matrimony for Telugu families in Andhra Pradesh and Telangana. Search stays among Hindu Mala brides and grooms. Vijayawada office: 94405 45049.',
+    description: 'Hindu Mala matrimony for Telugu families in Andhra Pradesh and Telangana. Search stays among Hindu Mala brides and grooms. Vijayawada office: 94405 45049 or 96060 90607.',
     h1: 'Hindu Mala matrimony',
     priority: '0.8',
     lastmod: '2026-11-18',
@@ -70,7 +70,7 @@ export const LANDINGS = [
   {
     path: '/christian-mala-matrimony',
     title: 'Christian Mala Matrimony | Telugu Kalyanamala',
-    description: 'Christian Mala matrimony for Telugu families in Andhra Pradesh and Telangana. Search stays among Christian Mala brides and grooms. Call 94405 45049.',
+    description: 'Christian Mala matrimony for Telugu families in Andhra Pradesh and Telangana. Search stays among Christian Mala brides and grooms. Call 94405 45049 or 96060 90607.',
     h1: 'Christian Mala matrimony',
     priority: '0.8',
     lastmod: '2026-11-18',
@@ -85,14 +85,14 @@ export const LANDINGS = [
 export const PAGES = {
   '/': {
     title: 'Telugu Mala Matrimony in Andhra Pradesh and Telangana | Telugu Kalyanamala',
-    description: 'Telugu Mala matrimony for Andhra Pradesh and Telangana. Hindu, Christian, Ambedkarist and Buddhist families register with the Vijayawada office. Call 94405 45049.',
+    description: 'Telugu Mala matrimony for Andhra Pradesh and Telangana. Hindu, Christian, Ambedkarist and Buddhist families register with the Vijayawada office. Call 94405 45049 or 96060 90607.',
     index: true,
     priority: '1.0',
     lastmod: '2026-11-18'
   },
   '/register': {
     title: 'Register for Telugu Mala Matrimony | Telugu Kalyanamala',
-    description: 'Register a bride or groom with Telugu Kalyanamala in Vijayawada. Registration is ₹3,000/-. Parents may create the login. Call 94405 45049.',
+    description: 'Register a bride or groom with Telugu Kalyanamala in Vijayawada. Registration is ₹3,000/-. Parents may create the login. Call 94405 45049 or 96060 90607.',
     index: true,
     priority: '0.8'
   },

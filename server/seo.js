@@ -31,7 +31,7 @@ function jsonLd(page) {
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/logo-512.png`,
         image: `${SITE_ORIGIN}/logo-512.png`,
-        telephone: '+919440545049',
+        telephone: ['+919440545049', '+919606090607'],
         email: 'office@newkalyanamala.org',
         description: page.description,
         parentOrganization: {

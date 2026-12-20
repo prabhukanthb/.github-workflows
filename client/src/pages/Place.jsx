@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { landingFor } from '../seoPages';
-import { HELPLINE_DISPLAY, HELPLINE_TEL, REGISTER_CTA } from '../siteConfig';
+import { HELPLINES, REGISTER_CTA } from '../siteConfig';
 
 const RELATED = [
   { to: '/andhra-pradesh', label: 'Andhra Pradesh' },
@@ -29,7 +29,9 @@ export default function Place() {
       )}
       <div className="hero-actions">
         <Link to="/register" className="btn-gold">{REGISTER_CTA}</Link>
-        <a href={HELPLINE_TEL} className="btn-maroon">Call {HELPLINE_DISPLAY}</a>
+        {HELPLINES.map((line) => (
+          <a key={line.tel} href={line.tel} className="btn-maroon">Call {line.display}</a>
+        ))}
       </div>
       <p className="sub" style={{ marginTop: 28 }}>
         Also see{' '}

@@ -21,6 +21,8 @@ import {
   EMAIL,
   HELPLINE_DISPLAY,
   HELPLINE_TEL,
+  HELPLINES,
+  HELPLINES_SPOKEN,
   MAP_EMBED,
   ORG,
   REGISTER_CTA,
@@ -212,7 +214,9 @@ export default function Home() {
         <div className="hero-actions">
           {!isAuthenticated && <Link to="/login" className="btn-gold">Login</Link>}
           <Link to={isAuthenticated ? '/browse' : '/register'} className="btn-gold">{isAuthenticated ? 'View matches' : REGISTER_CTA}</Link>
-          <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
+          {HELPLINES.map((line) => (
+            <a key={line.tel} href={line.tel} className="btn-ghost">Call {line.display}</a>
+          ))}
         </div>
       </section>
 
@@ -398,8 +402,11 @@ export default function Home() {
             </div>
             <div className="why-card">
               <h3>If something feels wrong</h3>
-              <p>Call {HELPLINE_DISPLAY} or write to {EMAIL}. Do not share OTPs, bank details or original certificates on first contact.</p>
-              <a className="btn-maroon" href={HELPLINE_TEL}>Call the helpline</a>
+              <p>Call {HELPLINES_SPOKEN} or write to {EMAIL}. Do not share OTPs, bank details or original certificates on first contact.</p>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <a className="btn-maroon" href={HELPLINE_TEL}>Call the helpline</a>
+                <a className="btn-maroon" href={HELPLINES[1].tel}>Call {HELPLINES[1].display}</a>
+              </div>
             </div>
           </div>
         </div>
@@ -425,12 +432,17 @@ export default function Home() {
       <section className="band-cream" id="contact">
         <div className="section">
           <h2>Vijayawada office</h2>
-          <p className="sub">Walk in at Manohara Apartments, Machavaram. Call or WhatsApp {HELPLINE_DISPLAY}.</p>
+          <p className="sub">Walk in at Manohara Apartments, Machavaram. Call {HELPLINES_SPOKEN}, or WhatsApp {HELPLINE_DISPLAY}.</p>
           <div className="branch-grid">
             <div>
               <p><strong>{ORG}</strong></p>
               {BRANCH_ADDRESS_LINES.map((line) => <p key={line} style={{ margin: '0 0 4px' }}>{line}</p>)}
-              <p>Phone: <a href={HELPLINE_TEL}>{HELPLINE_DISPLAY}</a></p>
+              <p>Phone: {HELPLINES.map((line, index) => (
+                <React.Fragment key={line.tel}>
+                  {index > 0 ? ' · ' : null}
+                  <a href={line.tel}>{line.display}</a>
+                </React.Fragment>
+              ))}</p>
               <p>WhatsApp: <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer">{HELPLINE_DISPLAY}</a></p>
               <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
               <p>Walk in with the family. Appointments are preferred on weekdays.</p>
@@ -458,7 +470,9 @@ export default function Home() {
         <p>Registration is {REGISTRATION_FEE}. Talk to {ORG} in Vijayawada whenever you need a person, not only a website.</p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 }}>
           <Link to="/register" className="btn-gold">{REGISTER_CTA}</Link>
-          <a href={HELPLINE_TEL} className="btn-ghost">Call {HELPLINE_DISPLAY}</a>
+          {HELPLINES.map((line) => (
+            <a key={line.tel} href={line.tel} className="btn-ghost">Call {line.display}</a>
+          ))}
         </div>
       </section>
 

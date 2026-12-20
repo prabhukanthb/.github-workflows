@@ -10,6 +10,13 @@ export const REGISTRATION_FEE = '₹3,000/-';
 export const REGISTER_CTA = 'Register';
 export const HELPLINE_DISPLAY = '94405 45049';
 export const HELPLINE_TEL = 'tel:+919440545049';
+export const HELPLINE_ALT_DISPLAY = '96060 90607';
+export const HELPLINE_ALT_TEL = 'tel:+919606090607';
+export const HELPLINES = [
+  { display: HELPLINE_DISPLAY, tel: HELPLINE_TEL },
+  { display: HELPLINE_ALT_DISPLAY, tel: HELPLINE_ALT_TEL }
+];
+export const HELPLINES_SPOKEN = `${HELPLINE_DISPLAY} or ${HELPLINE_ALT_DISPLAY}`;
 export const WHATSAPP_HREF = 'https://wa.me/919440545049';
 export const EMAIL = 'office@newkalyanamala.org';
 export const BRANCH_ADDRESS_LINES = [

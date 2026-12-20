@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BRAND, EMAIL, HELPLINE_DISPLAY, HELPLINE_TEL, ORG, REGISTER_CTA, WHATSAPP_HREF } from '../siteConfig';
+import { BRAND, EMAIL, HELPLINES, ORG, REGISTER_CTA, WHATSAPP_HREF } from '../siteConfig';
 
 export default function SiteFooter() {
   return (
@@ -33,7 +33,9 @@ export default function SiteFooter() {
         </div>
         <div>
           <strong>Contact</strong>
-          <p><a href={HELPLINE_TEL}>{HELPLINE_DISPLAY}</a></p>
+          {HELPLINES.map((line) => (
+            <p key={line.tel}><a href={line.tel}>{line.display}</a></p>
+          ))}
           <p><a href={WHATSAPP_HREF} target="_blank" rel="noreferrer">WhatsApp the office</a></p>
           <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         </div>
